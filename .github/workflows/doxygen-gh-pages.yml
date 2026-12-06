@@ -15,5 +15,5 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: autogen/gh-pages
-          folder: docs-autogen/html
+          folder: dist/html
           doxygen_version: 1.9.8
