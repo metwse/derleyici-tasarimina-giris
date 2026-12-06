@@ -1,0 +1,5 @@
+var searchData=
+[
+  ['bir_20egzersiz_0',['Güzel bir egzersiz',['../index.html#mainpage_great_exercise_subsec',1,'']]],
+  ['bunları_20öğrenmek_1',['Peki Neden Bunları Öğrenmek?',['../index.html#mainpage_why_learn_this_sec',1,'']]]
+];
