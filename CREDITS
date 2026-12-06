@@ -1,0 +1,6 @@
+- Giriş kısımlarında Robert Nystrom'un Crafting Interpreters kitabından
+  esinlenilmiştir https://craftinginterpreters.com/contents.html
+
+- VM için, Lua'dan esinlendim.
+
+- Derleyici mimarisi grafiklerinde GCC ve rustc'nin iç yapısı kullanılmıştır.

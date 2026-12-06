@@ -1,0 +1,16 @@
+PROJECT_NAME           = "Derleyici Tasarımına Giriş"
+OUTPUT_DIRECTORY       = dist/
+MARKDOWN_SUPPORT       = YES
+SOURCE_BROWSER         = YES
+INPUT                  = src/
+TAB_SIZE               = 8
+RECURSIVE              = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+EXTRACT_STATIC         = YES
+QUIET                  = YES
+DOTFILE_DIRS           = dot/
+DOT_IMAGE_FORMAT       = svg
+HAVE_DOT               = YES
+OUTPUT_LANGUAGE        = Turkish
+EXAMPLE_PATH           = snippets/

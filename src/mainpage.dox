@@ -1,0 +1,71 @@
+/**
+@mainpage
+
+Derleyici tasarımı konusunda genel yapısıyla yazılım dillerinin nasıl
+yapıldığını ve hangi süreçlerden geçerek makine koduna dönüştürüldüğünü
+inceleyeceğiz.
+
+Yazılım dili teorisi aslında oldukça geniş bir alan. Teorinin kendisine
+derinemesine girmek yerine derleyicilerin kullandığı temel prensipleri görerek
+yazılım dillerinin iç yapısı hakkında bir sezi elde etmenizi hedefliyorum.
+
+
+@section mainpage_why_learn_this_sec Peki Neden Bunları Öğrenmek?
+
+Herhangi birimizin dünya çapında kabul görecek başarılı general-purpose bir
+yazılım dili çıkarması düşük bir olasılık... Bu tarz başarılı dilleri
+tasarlamış insanları İTÜ ringine bile sığdırırsınız muhtemelen. Hedefiniz bu
+küçük elit gruba girmekse şansınızı epeyce zorlamanız lazım.
+
+Eh, ama sıradaki başarılı dili siz yazarsınız, sonuçta *birinin yazması lazım*.
+
+@subsection mainpage_languages_are_everywhere_subsec Yazılım dilleri her yerde
+
+Herhangi bir programa "text format" hâlinde verdiğiniz neredeyse her şey
+aslında bir nevi yazılım dili! Jargonda "domain-spesific language" (DSL) olarak
+geçen, küçük bir işi yapmak için tasarlanmış diller epey yaygın:
+
+`JSON`, `YAML`, `Bash`, `Batch`, `INI`, `CSS`, `HTML`, `SPICE Netlist`, `SQL`,
+`Markdown`, `Makefile`, `Graphviz`, `eBPF`
+
+Neredeyse tüm büyük yazılım projeleri bu dillerden en az birkaçına ihtiyaç
+duyuyor. Kendiniz yapmaktansa basit bir format dilini hazır alıp kullanmanız
+daha rahat (ve doğru), ancak isterinizi tam karşılayacak bir format
+bulamadığınızda kendiniz de bir gramer tasarlayıp dil üretebilirsiniz. Bu küçük
+dillerin sayısının fazla olmasının nedeni de bu.
+
+@subsection mainpage_great_exercise_subsec Güzel bir egzersiz
+
+Bir yazılım dilini tasarlarken bilgisayar bilimlerinin her alanına girmiş
+oluyorsunuz. Recursion, dynamic memory management, graph/trees, data structures
+konularında epey uzmanlaşıyorsunuz. Üzerine, yazılım dilleri sizin için artık
+bir "syntax" olmanın ötesine geçip "semantic" oluyor. Kurduğunuz mantığı
+bilgisayara dilin syntax'ıyla anlatmaktansa daha soyut bir algoritmayı
+tasarlayıp syntax ile ifade ediyorsunuz.
+
+
+@section mainpage_what_is_compiler_sec Nedir Derleyiciler?
+
+Derleyici aslında içerisinde çok fazla katmanı içeriyor, biraz daha bölerek
+ilerleyelim. Genel derleyici mimarisini üç parçaya bölmek mümkündür:
+
+@dotfile dot/parts-of-compilers.dot
+
+Front end: Bu aşamada dilin syntax'ından anlamı çıkarılır. Birden fazla dili
+destekleyen derleyicilerde desteklenen diller "intermediate representation"a
+indirgenerek bir sonraki aşamaya iletilir.
+
+Middle end: Optimizasyonların yapıldığı, intermediate representation'u daha da
+sadeleştirir.
+
+Back end: İşlemciye özel kodun üretildiği bölümdür. İşlemcilerin yanı sıra
+sanal makine kodu da üretebilir.
+
+Derleme aşamasından sonra assembler ve link-editor devreye girerek
+direkt executable file üretebilir veya sanal makine bir loader'la kodu
+çalıştırabilir.
+
+Detaylara ilerleyen zamanlarda ineceğiz. Bunları kulak aşinalığı olsun diye
+yazıyorum. Önce algoritmaları tree yapılarıyla temsil etmeyi irdeleyelim:
+@ref 00_page.
+*/

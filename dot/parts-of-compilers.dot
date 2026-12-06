@@ -1,0 +1,47 @@
+digraph parts_of_compilers {
+    ranksep = 0.5;
+    rankdir = LR;
+
+    node [shape = "plaintext"];
+
+    subgraph cluster_0 {
+        style = filled;
+        color = lightgrey;
+        label = "front end";
+
+        l1 [label = C];
+        l2 [label = <C++>];
+        l3 [label = Java];
+
+        ast1 [label = AST];
+        ast2 [label = AST];
+        ast3 [label = AST];
+
+        ir [label = "intermediate\nrepresentation"]
+    }
+
+    l1 -> ast1;
+    l2 -> ast2;
+    l3 -> ast3;
+    ast1, ast2, ast3 -> ir;
+
+    subgraph cluster_1 {
+        style = filled;
+        color = lightgrey;
+        label = "middle end";
+
+        middle_end [label = "optimizasyon\n(dead-code elimination,\nconstant propagation...)"];
+    }
+
+    ir -> middle_end;
+
+    subgraph cluster_2 {
+        style = filled;
+        color = lightgrey;
+        label = "back end";
+
+        codegen [label = "machine code\ngeneration"];
+    }
+
+    middle_end -> codegen;
+}
