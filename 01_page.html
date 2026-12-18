@@ -72,7 +72,46 @@ $(function() {
   <div class="headertitle"><div class="title">Bytecode Interpreter</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<div class="textblock"><p>Bytecode interpretler'i tartışmadan önce <a href="https://en.wikipedia.org/wiki/Stack_machine"><em>stack machine</em></a>'i detaylandırmak istiyorum. Stack machine'ler, bir stack'in en üstündeki (<em>top</em>) elemanlarla interaksiyona girip işlemleri yapar.</p>
+<div class="dotgraph">
+</div>
+<p>Bir önceki bölümde incelediğimizden daha basit bir ifade üzerinden gidelim: <code>(2 + 4) / (1 + 2)</code>.</p>
+<div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_basic-expr.svg" width="379" height="251"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p>Yine post-order traverse edelim, ama evaluate etmek yerine stack üzerinde yaptığımız işlemleri kaydedelim:</p>
+<div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_basic-expr-traversal.svg" width="474" height="486"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p>Bytecode interpreter'lar -genel mantık olarak- tree'yi traverse edip yapılan işlemleri daha yoğun bir formatta, array'de tutar. Kendi makine kodlarında bir çeşit "sanal makineyle" kod çalıştırırlar:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">instruction   </th><th class="markdownTableHeadNone"></th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CONST x   </td><td class="markdownTableBodyNone">x'i stack'e push eder    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ADD   </td><td class="markdownTableBodyNone">stack'tek iki eleman pop edip toplamlarını stack'e push eder    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DIV   </td><td class="markdownTableBodyNone">stack'tek iki eleman pop edip bölümlerini stack'e push eder   </td></tr>
+</table>
+<p>Şimdi bu instruction listesi üzerinden işlemleri yapalım:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone">instruction   </th><th class="markdownTableHeadNone">sonrasındaki stack durumu    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">1.   </td><td class="markdownTableBodyNone">CONST 2   </td><td class="markdownTableBodyNone"><code>2</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">2.   </td><td class="markdownTableBodyNone">CONST 4   </td><td class="markdownTableBodyNone"><code>2 4</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">3.   </td><td class="markdownTableBodyNone">ADD   </td><td class="markdownTableBodyNone"><code>6</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">4.   </td><td class="markdownTableBodyNone">CONST 1   </td><td class="markdownTableBodyNone"><code>6 1</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">5.   </td><td class="markdownTableBodyNone">CONST 2   </td><td class="markdownTableBodyNone"><code>6 1 2</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">6.   </td><td class="markdownTableBodyNone">ADD   </td><td class="markdownTableBodyNone"><code>6 3</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">7.   </td><td class="markdownTableBodyNone">DIV   </td><td class="markdownTableBodyNone"><code>2</code>   </td></tr>
+</table>
+</div></div><!-- contents -->
 </div><!-- PageDoc -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
