@@ -140,9 +140,9 @@
 <polyline fill="none" stroke="black" points="252.88,-25.75 277.88,-25.75"/>
 <text xml:space="preserve" text-anchor="start" x="260.88" y="-8.45" font-family="Times,serif" font-size="14.00">2</text>
 <polyline fill="none" stroke="black" points="277.88,-0.5 277.88,-76.25"/>
-<text xml:space="preserve" text-anchor="start" x="285.88" y="-59.95" font-family="Times,serif" font-weight="bold" font-size="14.00">2</text>
+<text xml:space="preserve" text-anchor="start" x="285.88" y="-59.95" font-family="Times,serif" font-weight="bold" font-size="14.00">3</text>
 <polyline fill="none" stroke="black" points="277.88,-51 303.62,-51"/>
-<text xml:space="preserve" text-anchor="start" x="286.25" y="-33.7" font-family="Times,serif" font-size="14.00">2</text>
+<text xml:space="preserve" text-anchor="start" x="286.25" y="-33.7" font-family="Times,serif" font-size="14.00">3</text>
 <polyline fill="none" stroke="black" points="277.88,-25.75 303.62,-25.75"/>
 <text xml:space="preserve" text-anchor="start" x="286.25" y="-8.45" font-family="Times,serif" font-size="14.00">2</text>
 <polyline fill="none" stroke="black" points="303.62,-0.5 303.62,-76.25"/>
@@ -150,7 +150,7 @@
 <polyline fill="none" stroke="black" points="303.62,-51 348.12,-51"/>
 <text xml:space="preserve" text-anchor="start" x="323.62" y="-33.7" font-family="Times,serif" font-size="14.00"> </text>
 <polyline fill="none" stroke="black" points="303.62,-25.75 348.12,-25.75"/>
-<text xml:space="preserve" text-anchor="start" x="321.38" y="-8.45" font-family="Times,serif" font-size="14.00">4</text>
+<text xml:space="preserve" text-anchor="start" x="321.38" y="-8.45" font-family="Times,serif" font-size="14.00">5</text>
 </g>
 <!-- asgn2_stmt&#45;&gt;asgn2_stmt_expr -->
 <g id="edge8" class="edge">

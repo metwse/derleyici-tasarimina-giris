@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['öğrenmek_0',['Peki Neden Bunları Öğrenmek?',['../index.html#mainpage_why_learn_this_sec',1,'']]]
+  ['öğrenelim_0',['Peki Neden Bunları Öğrenelim?',['../index.html#mainpage_why_learn_this_sec',1,'']]]
 ];
