@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['giriş_0',['Derleyici Tasarımına Giriş',['../index.html',1,'']]]
+  ['ederiz_0',['Algoritmaları Tree Olarak Nasıl İfade Ederiz?',['../00_page.html',1,'']]]
 ];

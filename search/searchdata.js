@@ -1,7 +1,7 @@
 var indexSectionsWithContent =
 {
   0: "abdeghinoptyö",
-  1: "adeginot"
+  1: "abdeginot"
 };
 
 var indexSectionNames =

@@ -72,47 +72,54 @@ $(function() {
   <div class="headertitle"><div class="title">Algoritmaları Tree Olarak Nasıl İfade Ederiz?</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>buradakine benzer bir introduction (sadece expressionlar) <a href="https://metwse.github.io/ituacm-derleyici-tasarimi/derleyici_front_end_page.html">https://metwse.github.io/ituacm-derleyici-tasarimi/derleyici_front_end_page.html</a></p>
-<p>(bilmeyenler için kısa bir özet, her seferinde post-order traverse ederek evaluate edebiliriz)</p>
-<p>(statement'leri de benzer şekilde ifade edebiliriz, if-then-else)</p>
-<p>(birden fazla statement'i &lt;seq&gt; node'uyla bağlamak)</p>
-<p>Tree-walk interpreterler böyle çalışıyor.</p>
-<p>page00.01: bytecode interpreter</p>
-<p>(stack-to-stack operations içeren, basit bir stack machine)</p>
-<p>OP_IMM (push imm), <br  />
- OP_MUL (pop, multiply and, push result), <br  />
- OP_ADD (pop, add, and push result)</p>
-<p>(bir kere post-order traverse edip yaptığımız işlemleri instructionlar için bir stack'e atsak)</p>
-<p>1 + 2 * 3</p>
-<div class="fragment"><div class="line">OP_IMM 1</div>
-<div class="line">OP_IMM 2</div>
-<div class="line">OP_IMM 3</div>
-<div class="line">OP_MUL</div>
-<div class="line">OP_ADD</div>
-</div><!-- fragment --><p>(benzer bir işlemi if-then-else için de yapabiliriz)</p>
-<p>Bytecode interpreter böyle çalışıyor.</p>
-<p><a href="http://github.com/lua/lua">http://github.com/lua/lua</a></p>
-<p>page00.02: compiler</p>
-<p>(yine post-order traverse edelim, ama bu sefer instruction üretelim)</p>
-<p>1 + 2 * 3</p>
-<p>(basit arm özeti)</p>
-<div class="fragment"><div class="line">mov r0, #1</div>
-<div class="line">push r0         ; OP_IMM 1</div>
-<div class="line"> </div>
-<div class="line">mov r0, #2</div>
-<div class="line">push r0         ; OP_IMM 2</div>
-<div class="line"> </div>
-<div class="line">mov r0, #3</div>
-<div class="line">push r0         ; OP_IMM 3</div>
-<div class="line"> </div>
-<div class="line">pop { r0, r1 }</div>
-<div class="line">mul r0, r1</div>
-<div class="line">push r0         ; OP_MUL</div>
-<div class="line"> </div>
-<div class="line">pop { r0, r1 }</div>
-<div class="line">add r0, r1</div>
-<div class="line">push r0         ; OP_ADD</div>
-</div><!-- fragment --><p>(çok fazla pop-push var. ssa, belki register fitting) </p>
+<div class="textblock"><p>Klasik örnektir, defalarca derslerde denk gelmişsinizdir: Matematiksel ifadeleri <em>tree</em> olarak göstermek ve o gösterimi evaluate etmek: <code>1 + 3 / ((2 + 1) * 4³)</code></p>
+<div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_ast-expr.svg" width="388" height="443"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p>Bu <em>tree</em> yapısını <a href="https://en.wikipedia.org/wiki/Tree_traversal#Post-order,_LRN"><em>post-order traverse</em></a> edip bir <em>stack</em> kullanarak sonucu bulabiliriz. Karşılaştığımız sayıları stack'e atalım; <code>&lt;&gt;</code> içindeki işlemleri, stack'ten iki eleman pop ederek uygulayalım:</p>
+<div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_ast-expr-traversal.svg" width="386" height="443"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p>Post-order traversal esnasında stackimiz: (tabloyu özet tutabilmek adına sayıları tek tek pushlamak yerine toplu gösteriyorum)</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">başlangıç   </th><th class="markdownTableHeadNone">num   </th><th class="markdownTableHeadNone"><code>&lt;add&gt;</code>   </th><th class="markdownTableHeadNone">num   </th><th class="markdownTableHeadNone"><code>&lt;pow&gt;</code>   </th><th class="markdownTableHeadNone"><code>&lt;mult&gt;</code>   </th><th class="markdownTableHeadNone"><code>&lt;div&gt;</code>   </th><th class="markdownTableHeadNone"><code>&lt;add&gt;</code>    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">4   </td><td class="markdownTableBodyNone">64   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">2   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">192   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">0.015   </td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone">1.015   </td></tr>
+</table>
+<p>Başlangıçta boş olan bir stack'te, matematiksel ifadeyi değerlendirdiğimizde elimizde sonucu içeren bir eleman kalıyor. Bu önemli bir detay, kullanacağız.</p>
+<p>Pek çok yazılım dilinde kod parçalarını temelde ikiye bölebiliriz: <a href="https://en.wikipedia.org/wiki/Expression_(computer_science)"><em>expression</em></a> ve <a href="https://en.wikipedia.org/wiki/Statement_(computer_science)"><em>statement</em></a>.<code>*</code> Expression'lar <em>evaluate</em> edilip bir <em>value</em> üretirken statement'lar gerçekleşecek olayları ve kontrol akışını ifade eder. Aşağıdaki kodu ağaç olarak ifade etmeyi deneyelim:</p>
+<p><code>*</code> definition, declaration vb. kısımları saymazsak</p>
+<div class="fragment"><div class="line"><span class="keywordflow">if</span> (x == -1) {</div>
+<div class="line">    x = 2;</div>
+<div class="line">    y = x + 3;</div>
+<div class="line">} <span class="keywordflow">else</span> {</div>
+<div class="line">    x = 0;</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>if'i <code>condition</code>, <code>then</code> ve <code>else</code> şeklinde 3 children'a sahip bir node, assignment'i de değişken ismi ve bir expresion'a sahip bir node olarak tanımlayabiliriz:</p>
+<div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_if-stmt.svg" width="579" height="443"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p>Statement ve expression arasındaki farkın daha belirgin olması için statement'lerde <code>[]</code> kullandım.</p>
+<p>Birden fazla statement'i tek bir node içinde ifade edebilmek için <code>[seq]</code> kullanabiliriz. <code>[seq]</code>, iki adet statement children'ı olan bir node olarak tanımlı, <em>sequence</em> anlamına geliyor, önce birinci children'ı sonra da ikinci children'ı çalıstırılır. <code>[seq]</code>in kendisi de bir statement olduğundan statement'leri sırasıyla çalışması için aşağıdaki şekilde ifade edebiliriz:</p>
+<div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_seq.svg" width="403" height="347"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p>if'i traverse edelim:</p><ul>
+<li>Önce 1. child'a, koşulun sağlanıp sağlanmadığını kontrol etmek için bakacağız.</li>
+<li>Sağlanması durumunda 2. child'dan, sağlanmaması durumundaysa 3. child'dan devam edeceğiz.</li>
+</ul>
+<p>Statement'leri burada, çeşitli kurallara göre expression'ları evaluate edecek ve değerlerine göre aksiyon alacak yapılar olarak kullanıyoruz.</p>
+<div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_if-stmt-traversal.svg" width="603" height="448"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p>x'in -1 olduğunu varsayalım. Statement'lerimizin expresion'ları evaluate ederken stack'i aşağıdaki gibi kullanıyor.</p>
+<div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_if-stmt-stacks.svg" width="492" height="491"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p>Kodu, tree yapısı üzerinden çalıştıran interpreter'lara <em>Tree-walk interpreter</em> deniyor. Sürekli node'lar arası zıplayarak kod çalıstırmak biraz verimsiz. Peki kere tree'yi traverse edip yapacağımız işlemleri bir array'e kaydetsek? <a class="el" href="01_page.html">Bytecode Interpreter</a>'lar böyle çalışıyor. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 <!-- start footer part -->

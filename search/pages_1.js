@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['derleyici_20tasarımına_20giriş_0',['Derleyici Tasarımına Giriş',['../index.html',1,'']]]
+  ['bytecode_20interpreter_0',['Bytecode Interpreter',['../01_page.html',1,'']]]
 ];
