@@ -162,7 +162,7 @@
 <title>asgn2_stmt_expr&#45;&gt;asgn2_stmt</title>
 <path fill="none" stroke="green" stroke-dasharray="5,2" d="M281.3,-76.74C274.87,-87.34 267.12,-98.44 258.5,-107.5 253.52,-112.73 247.65,-117.62 241.69,-121.99"/>
 <polygon fill="green" stroke="green" points="240.98,-120.35 237.91,-124.67 243,-123.21 240.98,-120.35"/>
-<text xml:space="preserve" text-anchor="middle" x="284.11" y="-98" font-family="Times,serif" font-size="10.00">pop: 4</text>
+<text xml:space="preserve" text-anchor="middle" x="284.11" y="-98" font-family="Times,serif" font-size="10.00">pop: 5</text>
 </g>
 </g>
 </svg>
