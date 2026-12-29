@@ -1,4 +1,3 @@
 .cache/
 target/
-vendor/
 compile_commands.json

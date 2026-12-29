@@ -1,13 +1,16 @@
 #include "../include/ast.h"
+#include "../include/inspect.h"
 #include "../include/parser.h"
 
 #include <assert.h>
+#include <stdio.h>
 
 
 int main(void)
 {
 	const char *valid[] = {
 		"if (x> 0) { inspect 1 + 2; print 3 / 2; x = 1 + 2; ;;; }",
+		"if (1) ; else if (2) { } else ;",
 		"while (x >0);",
 		"{ ; 1; 1 +1; 1-1-1----1; !!1; a * +b; c % d; 1*2 ;;}",
 		"print 1 == 2 != 3 > 4 >= 5 < 6 <= 7;",
@@ -20,6 +23,8 @@ int main(void)
 
 		assert(valid[i][0] == '\0');
 		assert(stmt != (void *) -1 && stmt != NULL);
+
+		fprint_ast(stdout, stmt);
 
 		stmt_free(stmt);
 	}

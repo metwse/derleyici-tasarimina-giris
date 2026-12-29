@@ -3,7 +3,6 @@ OBJ_DIR = $(TARGET_DIR)/obj
 
 SRC_DIR = src
 TEST_DIR = tests
-VENDOR_DIR = vendor
 
 
 CPPFLAGS := $(CPPFLAGS) -MMD -MD
@@ -23,19 +22,6 @@ TARGET = $(TARGET_DIR)/cm
 TEST_TARGETS = $(patsubst $(TEST_DIR)/%.c,$(TARGET_DIR)/%.test,$(TEST_SRCS))
 
 default: all
-
-# External libraries
-LIBFUN_DIR := $(VENDOR_DIR)/libfun
-LIBFUN_MODE := debug
-
-$(LIBFUN_DIR)/libfun.mk: | $(LIBFUN_DIR)/
-	cd $(LIBFUN_DIR)/ && \
-		git init -q && \
-		git remote add origin https://github.com/metwse/libfun.git && \
-		git fetch --depth 1 origin 4c6941f60e9b596a5615152eab48e0e0c958b5ec && \
-		git checkout -q FETCH_HEAD
-
-include $(LIBFUN_DIR)/libfun.mk
 
 
 all: $(TARGET) $(TEST_TARGETS)
@@ -61,15 +47,10 @@ $(OBJ_DIR)/%.test.o: $(TEST_DIR)/%.c | $(OBJ_DIR)/
 .SECONDARY:
 $(TARGET_DIR)%/:
 	mkdir -p $@
-.SECONDARY:
-$(VENDOR_DIR)%/:
-	mkdir -p $@
 
 
 clean:
 	$(RM) -r $(TARGET_DIR)
-clean-vendor:
-	$(RM) -r $(VENDOR_DIR)
 
 .PHONY: clean clean-vendor default all
 
