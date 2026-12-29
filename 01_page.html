@@ -75,7 +75,16 @@ $(function() {
 <div class="textblock"><p>Bytecode interpretler'i tartışmadan önce <a href="https://en.wikipedia.org/wiki/Stack_machine"><em>stack machine</em></a>'i detaylandırmak istiyorum. Stack machine'ler, bir stack'in en üstündeki (<em>top</em>) elemanlarla interaksiyona girip işlemleri yapar.</p>
 <div class="dotgraph">
 <iframe scrolling="no" frameborder="0" src="dot_stack-machine.svg" width="482" height="290"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-<p>Bir önceki bölümde incelediğimizden daha basit bir ifade üzerinden gidelim: <code>(2 + 4) / (1 + 2)</code>.</p>
+<p>GNU dc! Stack machine'den daha geniş bir kapsama sahip olsa da, stack machine olarak kullanılabilir. Bazı Linux dağıtımlarında yüklü geliyor, <code>apt install dc</code> diyerek de indirebilirsiniz. Terminalde <code>dc -</code> ile başlayıp GNU dc'ye aşağıdaki girdiyi verelim:</p>
+<div class="fragment"><div class="line">2  <span class="comment"># push 2</span></div>
+<div class="line">4  <span class="comment"># push 4</span></div>
+<div class="line">+  <span class="comment"># pop (4), pop (2), push 2 + 4</span></div>
+<div class="line">1  <span class="comment"># push 1</span></div>
+<div class="line">2  <span class="comment"># push 2</span></div>
+<div class="line">+  <span class="comment"># pop (2), pop (1), push 1 + 2</span></div>
+<div class="line">/  <span class="comment"># pop (3), pop (6), push 6 / 2</span></div>
+<div class="line">p  <span class="comment"># pop (2), print 2</span></div>
+</div><!-- fragment --><p>Input tape'i <code>2, 4, +, 1, 2, +, /, p</code> olan bir stack machine'ı çalıştırdık. Peki bu neyi ifade ediyordu? <code>(2 + 4) / (1 + 2)</code> ifadesini yakından inceleyelim:</p>
 <div class="dotgraph">
 <iframe scrolling="no" frameborder="0" src="dot_basic-expr.svg" width="379" height="251"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <p>Yine post-order traverse edelim, ama stack'e değerleri push edip matematiksel işlemleri uygulamak yerine, bunları ifade eden işlemleri kaydedelim:</p>
