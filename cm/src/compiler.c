@@ -118,10 +118,15 @@ static void compile_stmt(struct interpreter *i,
 
 	case STMT_INSPECT:
 		emit_byte(OP_INSPECT);
-		emit_pointer(s->inspect.opt_stmt);
 		if (s->inspect.opt_stmt != NULL) {
-			stack_push(&c->inspect_stmts, &s->inspect.opt_stmt);
+			struct chunk *inspect_chunk =
+				interpreter_chunk_compile(i, s->inspect.opt_stmt);
 			s->inspect.opt_stmt = NULL;
+
+			stack_push(&c->inspect_chunks, &inspect_chunk);
+			emit_pointer(inspect_chunk);
+		} else {
+			emit_pointer(NULL);
 		}
 		break;
 
@@ -144,11 +149,12 @@ static void compile_stmt(struct interpreter *i,
 
 void chunk_destroy(struct chunk *c)
 {
-	while (stack_len(&c->inspect_stmts) > 0)
-		stmt_free(*(void **) stack_pop(&c->inspect_stmts));
+	while (stack_len(&c->inspect_chunks) > 0)
+		chunk_destroy(*(void **) stack_pop(&c->inspect_chunks));
 
 	stack_destroy(&c->bytes);
-	stack_destroy(&c->inspect_stmts);
+	stack_destroy(&c->inspect_chunks);
+	stmt_free(c->stmt);
 
 	free(c);
 }
@@ -158,11 +164,10 @@ struct chunk *interpreter_chunk_compile(struct interpreter *i, struct stmt *s)
 	struct chunk *c = xmalloc(sizeof(struct chunk));
 
 	stack_init(&c->bytes, 1);
-	stack_init(&c->inspect_stmts, sizeof(struct stmt *));
+	stack_init(&c->inspect_chunks, sizeof(struct stmt *));
+	c->stmt = s;
 
 	compile_stmt(i, c, s);
-
-	stmt_free(s);
 
 	return c;
 }

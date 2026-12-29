@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <inttypes.h>
+#include <string.h>
 
 
 void interpreter_init(struct interpreter *i)
@@ -47,15 +48,32 @@ void interpreter_execute(struct interpreter *i, const struct chunk *c)
 			break;
 		}
 		case OP_INSPECT: {
-			void *stmt; read_pointer(stmt);
-			/* TODO */
+			struct chunk *inspect_chunk; read_pointer(inspect_chunk);
+			if (inspect_chunk != NULL) {
+				fprintf(stderr, "Abstract syntax tree:\n");
+				fprint_ast(stderr, inspect_chunk->stmt);
+				fprintf(stderr, "Disassemly:\n");
+				fprint_disasm(stderr, inspect_chunk);
+			} else {
+				fprintf(stderr, "(nothing to inspect)\n");
+			}
 			break;
 		}
 
 		case OP_SETVAR:
 		case OP_GETVAR: {
 			size_t var_id; read_size_t(var_id);
-			/* TODO */
+
+			if (op == OP_SETVAR) {
+				double *var = stack_at(&i->variables, var_id);
+				pop(a);
+				memcpy(var, &a, sizeof(double));
+			} else {
+				double *var = stack_at(&i->variables, var_id);
+				memcpy(&a, var, sizeof(double));
+				push(a);
+			}
+
 			break;
 		}
 
@@ -80,7 +98,7 @@ void interpreter_execute(struct interpreter *i, const struct chunk *c)
 		case OP_POP: pop(a); break;
 		case OP_PRINT:
 			pop(a);
-			printf(">>> %g\n", a);
+			printf("%g\n", a);
 			break;
 		}
 		}

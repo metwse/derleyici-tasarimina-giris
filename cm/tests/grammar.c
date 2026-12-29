@@ -31,6 +31,7 @@ int main(void)
 		fprint_ast(stdout, stmt);
 
 		struct chunk *c = interpreter_chunk_compile(&interpreter, stmt);
+
 		fprint_disasm(stdout, c);
 
 		chunk_destroy(c);

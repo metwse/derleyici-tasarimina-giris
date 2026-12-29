@@ -25,8 +25,10 @@ struct interpreter {
 struct chunk {
 	/** bir bytecode bloğu */
 	struct stack bytes;
-	/** inspect keywordü için tutulan statementler*/
-	struct stack inspect_stmts;
+	/** inspect keywordü için tutulan chunk'lar */
+	struct stack inspect_chunks;
+	/** orijinal statement */
+	struct stmt *stmt;
 };
 
 

@@ -15,8 +15,12 @@ int main(void)
 	interpreter_init(&i);
 
 	while (1) {
+		printf(">>> ");
 		if (fgets(buf, sizeof(buf), stdin) == NULL)
 			break;
+		if (buf[0] == '\n')
+			continue;
+
 		const char *source = buf;
 
 		struct stmt *stmt = parse(&source);
@@ -26,7 +30,7 @@ int main(void)
 
 			interpreter_execute(&i, c);
 
-			fprint_disasm(stdout, c);
+			chunk_destroy(c);
 		} else {
 			report("syntax error near: %s", source);
 		}
