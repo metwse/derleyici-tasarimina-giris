@@ -87,15 +87,19 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">struct </span><a class="code hl_struct" href="structstmt.html">stmt</a>;  <span class="comment">/* ast.h */</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">struct </span><a class="code hl_struct" href="structstmt.html">stmt</a>;  <span class="comment">/* ast.h */</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">struct </span><a class="code hl_struct" href="structchunk.html">chunk</a>;  <span class="comment">/* interpreter.h */</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="inspect_8h.html#ab9ae9315d0f4f9702323999bf5d17819">   16</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="inspect_8h.html#ab9ae9315d0f4f9702323999bf5d17819">fprint_ast</a>(FILE *out, <span class="keyword">const</span> <span class="keyword">struct</span> <a class="code hl_struct" href="structstmt.html">stmt</a> *<a class="code hl_struct" href="structstmt.html">stmt</a>);</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="inspect_8h.html#af8514bc72bd10a7ad9b2a09e05132168">   19</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="inspect_8h.html#af8514bc72bd10a7ad9b2a09e05132168">fprint_disasm</a>(FILE *out, <span class="keyword">const</span> <span class="keyword">struct</span> <a class="code hl_struct" href="structchunk.html">chunk</a> *<a class="code hl_struct" href="structchunk.html">chunk</a>);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="ainspect_8h_html_ab9ae9315d0f4f9702323999bf5d17819"><div class="ttname"><a href="inspect_8h.html#ab9ae9315d0f4f9702323999bf5d17819">fprint_ast</a></div><div class="ttdeci">void fprint_ast(FILE *out, const struct stmt *stmt)</div><div class="ttdoc">C-minus statement'ini, GrahpViz formatında yazdırır.</div></div>
+<div class="ttc" id="ainspect_8h_html_af8514bc72bd10a7ad9b2a09e05132168"><div class="ttname"><a href="inspect_8h.html#af8514bc72bd10a7ad9b2a09e05132168">fprint_disasm</a></div><div class="ttdeci">void fprint_disasm(FILE *out, const struct chunk *chunk)</div><div class="ttdoc">C-minus chunk'ının disassemble edilmiş halini yazdırır.</div></div>
+<div class="ttc" id="astructchunk_html"><div class="ttname"><a href="structchunk.html">chunk</a></div><div class="ttdoc">Compile edilmiş C-minus kod bloğu.</div><div class="ttdef"><b>Definition</b> <a href="interpreter_8h_source.html#l00025">interpreter.h:25</a></div></div>
 <div class="ttc" id="astructstmt_html"><div class="ttname"><a href="structstmt.html">stmt</a></div><div class="ttdoc">Bir statement node'u.</div><div class="ttdef"><b>Definition</b> <a href="ast_8h_source.html#l00021">ast.h:21</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->

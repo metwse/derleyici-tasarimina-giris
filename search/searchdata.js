@@ -5,7 +5,7 @@ var indexSectionsWithContent =
   2: "acips",
   3: "cefimps",
   4: "biktv",
-  5: "es",
+  5: "eos",
   6: "abdeginot"
 };
 

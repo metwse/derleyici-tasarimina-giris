@@ -41,6 +41,7 @@ var menudata={children:[
 {text:"f",url:"globals.html#index_f"},
 {text:"i",url:"globals.html#index_i"},
 {text:"m",url:"globals.html#index_m"},
+{text:"o",url:"globals.html#index_o"},
 {text:"p",url:"globals.html#index_p"},
 {text:"s",url:"globals.html#index_s"}]},
 {text:"Fonksiyonlar",url:"globals_func.html",children:[
@@ -50,4 +51,5 @@ var menudata={children:[
 {text:"i",url:"globals_func.html#index_i"},
 {text:"m",url:"globals_func.html#index_m"},
 {text:"p",url:"globals_func.html#index_p"},
-{text:"s",url:"globals_func.html#index_s"}]}]}]}]}
+{text:"s",url:"globals_func.html#index_s"}]},
+{text:"Enümerasyonlar",url:"globals_enum.html"}]}]}]}
