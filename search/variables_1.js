@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ty_0',['ty',['../structstmt.html#a6cb300f08b947126f85b363f5a9fae0a',1,'stmt::ty'],['../structexpr.html#a5abd458c9cad319da0df6d8e9b31e247',1,'expr::ty']]]
+  ['inspect_5fstmts_0',['inspect_stmts',['../structchunk.html#a83a35b770c786be0922b9daf62ec0bc8',1,'chunk']]]
 ];

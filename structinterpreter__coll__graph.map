@@ -1,0 +1,7 @@
+<map id="interpreter" name="interpreter">
+<area shape="rect" id="Node000001" title="C&#45;minus interpreter&#39;ı." alt="" coords="55,98,145,126"/>
+<area shape="rect" id="Node000002" href="$structmap.html" title="map." alt="" coords="5,5,56,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="26,45,30,61,34,73,46,86,62,97,57,98,42,90,30,75,24,62,25,51"/>
+<area shape="rect" id="Node000003" href="$structstack.html" title="stack." alt="" coords="141,5,197,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,45,142,76,118,100,115,95,138,72,155,48"/>
+</map>
