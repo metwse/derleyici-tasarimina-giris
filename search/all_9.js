@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['nasıl_20i̇fade_20ederiz_0',['Algoritmaları Tree Olarak Nasıl İfade Ederiz?',['../00_page.html',1,'']]],
-  ['neden_20bunları_20öğrenelim_1',['Peki Neden Bunları Öğrenelim?',['../index.html#mainpage_why_learn_this_sec',1,'']]],
-  ['nedir_20derleyiciler_2',['Nedir Derleyiciler?',['../index.html#mainpage_what_is_compiler_sec',1,'']]]
+  ['key_0',['key',['../structmap__entry.html#aedb7448103d4d4e18e13086b34035884',1,'map_entry']]],
+  ['keylen_1',['keylen',['../structmap__entry.html#a558c0f2acccb56673d45aba7db399551',1,'map_entry']]]
 ];

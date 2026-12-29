@@ -1,6 +1,10 @@
 var searchData=
 [
-  ['tasarımına_20giriş_0',['Derleyici Tasarımına Giriş',['../index.html',1,'']]],
-  ['tree_20olarak_20nasıl_20i̇fade_20ederiz_1',['Algoritmaları Tree Olarak Nasıl İfade Ederiz?',['../00_page.html',1,'']]],
-  ['ty_2',['ty',['../structstmt.html#a6cb300f08b947126f85b363f5a9fae0a',1,'stmt::ty'],['../structexpr.html#a5abd458c9cad319da0df6d8e9b31e247',1,'expr::ty']]]
+  ['parse_0',['parse',['../parser_8h.html#a65c5c3a4267dc35986ba0616c32f6461',1,'parser.h']]],
+  ['parser_2eh_1',['parser.h',['../parser_8h.html',1,'']]],
+  ['peek_5fident_2',['peek_ident',['../scanner_8h.html#a73c47ad30924e7641ea9423791ed1322',1,'scanner.h']]],
+  ['peek_5fkeyword_3',['peek_keyword',['../scanner_8h.html#adc03492cc630f62652bc49b2a919f176',1,'scanner.h']]],
+  ['peek_5fnum_4',['peek_num',['../scanner_8h.html#a7eabda98b209edfb8d84022e89cf2292',1,'scanner.h']]],
+  ['peek_5fpunct_5',['peek_punct',['../scanner_8h.html#aa012c05e6eed4531cb654d5858eeddc8',1,'scanner.h']]],
+  ['peki_20neden_20bunları_20öğrenelim_6',['Peki Neden Bunları Öğrenelim?',['../index.html#mainpage_why_learn_this_sec',1,'']]]
 ];
