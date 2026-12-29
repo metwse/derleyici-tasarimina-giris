@@ -17,6 +17,8 @@ struct interpreter {
 	struct map variable_names;
 	/** interpreter'daki değişkenlerin değerleri */
 	struct stack variables;
+	/** interpreter'ın işlemler için kullandığı stack */
+	struct stack vm_stack;
 };
 
 /** @brief Compile edilmiş C-minus kod bloğu. */
@@ -32,7 +34,7 @@ struct chunk {
 void interpreter_init(struct interpreter *);
 
 /** @brief Bir kod bloğunu çalıştırır. */
-void interpreter_execute(const struct chunk *);
+void interpreter_execute(struct interpreter *, const struct chunk *);
 
 /** @brief Interpreter tarafından tahsis edilmiş belleği temizler. */
 void interpreter_destroy(struct interpreter *);

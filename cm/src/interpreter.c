@@ -1,0 +1,88 @@
+#include "../include/containers.h"
+#include "../include/inspect.h"
+#include "../include/interpreter.h"
+#include "../include/instructions.h"
+#include "interpreter.h"
+
+#include <math.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdint.h>
+#include <inttypes.h>
+
+
+void interpreter_init(struct interpreter *i)
+{
+	map_init(&i->variable_names, sizeof(size_t));
+	stack_init(&i->variables, sizeof(double));
+	stack_init(&i->vm_stack, sizeof(double));
+}
+
+void interpreter_destroy(struct interpreter *i)
+{
+	map_destroy(&i->variable_names);
+	stack_destroy(&i->variables);
+	stack_destroy(&i->vm_stack);
+}
+
+void interpreter_execute(struct interpreter *i, const struct chunk *c)
+{
+	size_t idx = 0;
+	double a, b;
+
+#define pop(var) memcpy(&var, stack_pop(&i->vm_stack), sizeof(double))
+#define push(val) stack_push(&i->vm_stack, &(double) { val })
+
+#define binary_op(op) pop(a); pop(b); push(b op a)
+#define unary_op(op) pop(a); push(op a)
+
+	do {
+		char op_; read_byte(op_);
+		enum opcode op = op_;
+
+		switch (op) {
+		case OP_NUM: {
+			double num; read_double(num);
+			push(num);
+			break;
+		}
+		case OP_INSPECT: {
+			void *stmt; read_pointer(stmt);
+			/* TODO */
+			break;
+		}
+
+		case OP_SETVAR:
+		case OP_GETVAR: {
+			size_t var_id; read_size_t(var_id);
+			/* TODO */
+			break;
+		}
+
+		case OP_JNZ:
+		case OP_J: {
+			int64_t offset; read_int64_t(offset);
+			/* TODO */
+			break;
+
+		case OP_ADD: binary_op(+); break;
+		case OP_SUB: binary_op(-); break;
+		case OP_MUL: binary_op(*); break;
+		case OP_DIV: binary_op(/); break;
+		case OP_MOD: pop(a); pop(b); fmod(b, a); break;
+
+		case OP_EQ: binary_op(==); break;
+		case OP_LT: binary_op(<); break;
+		case OP_GT: binary_op(>); break;
+		case OP_NOT: unary_op(!); break;
+		case OP_NEG: unary_op(-); break;
+
+		case OP_POP: pop(a); break;
+		case OP_PRINT:
+			pop(a);
+			printf(">>> %g\n", a);
+			break;
+		}
+		}
+	} while (idx < stack_len(&c->bytes));
+}

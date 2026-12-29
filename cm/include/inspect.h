@@ -8,12 +8,15 @@
 
 #include <stdio.h>
 
-
 struct stmt;  /* ast.h */
+struct chunk;  /* interpreter.h */
 
 
 /** @brief C-minus statement'ini, GrahpViz formatında yazdırır. */
 void fprint_ast(FILE *out, const struct stmt *stmt);
+
+/** @brief C-minus chunk'ının disassemble edilmiş halini yazdırır. */
+void fprint_disasm(FILE *out, const struct chunk *chunk);
 
 
 #endif

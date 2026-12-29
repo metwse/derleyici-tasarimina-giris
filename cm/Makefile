@@ -9,6 +9,8 @@ CPPFLAGS := $(CPPFLAGS) -MMD -MD
 
 CFLAGS := $(CFLAGS) -std=c11 -Wall -Wextra -pedantic -fPIC -DLIBFUN_ASSERTIONS -O0 -g3
 
+LDFLAGS := $(LDFLAGS) -lm
+
 
 SRCS = $(wildcard $(SRC_DIR)/*.c)
 TEST_SRCS = $(wildcard $(TEST_DIR)/*.c)
@@ -29,10 +31,10 @@ all: $(TARGET) $(TEST_TARGETS)
 
 # Library & test targets.
 $(TARGET): $(OBJS) $(LIBFUN)
-	$(CC) $(CFLAGS) -o $@ $^ $(CPPFLAGS)
+	$(CC) $(CFLAGS) -o $@ $^ $(CPPFLAGS) $(LDFLAGS)
 
 $(TARGET_DIR)/%.test: $(OBJ_DIR)/%.test.o $(LIB_OBJS) $(LIBFUN)
-	$(CC) $(CFLAGS) -o $@ $^ $(CPPFLAGS)
+	$(CC) $(CFLAGS) -o $@ $^ $(CPPFLAGS) $(LDFLAGS)
 
 
 # Object targets.

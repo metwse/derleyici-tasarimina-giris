@@ -1,5 +1,6 @@
 #include "../include/ast.h"
 #include "../include/inspect.h"
+#include "../include/interpreter.h"
 #include "../include/parser.h"
 
 #include <assert.h>
@@ -8,6 +9,9 @@
 
 int main(void)
 {
+	struct interpreter interpreter;
+	interpreter_init(&interpreter);
+
 	const char *valid[] = {
 		"if (x> 0) { inspect 1 + 2; print 3 / 2; x = 1 + 2; ;;; }",
 		"if (1) ; else if (2) { } else ;",
@@ -26,7 +30,10 @@ int main(void)
 
 		fprint_ast(stdout, stmt);
 
-		stmt_free(stmt);
+		struct chunk *c = interpreter_chunk_compile(&interpreter, stmt);
+		fprint_disasm(stdout, c);
+
+		chunk_destroy(c);
 	}
 
 	const char *invalid[] = {
@@ -59,4 +66,6 @@ int main(void)
 
 		assert(stmt == (void *) -1);
 	}
+
+	interpreter_destroy(&interpreter);
 }

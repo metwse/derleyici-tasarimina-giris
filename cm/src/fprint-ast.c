@@ -1,10 +1,9 @@
-/* fprintf_ast algorithması buradan alındı:
+/* fprintf_ast algoritması buradan alındı:
  * https://github.com/metwse/rdesc/blob/39a6b6708a42346559199ea20ac04481f88d6614/src/dump_cst.c */
 
 #include "../include/ast.h"
 #include "../include/inspect.h"
 
-#include <assert.h>
 #include <stddef.h>
 #include <stdio.h>
 
