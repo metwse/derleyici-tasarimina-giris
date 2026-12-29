@@ -8,8 +8,25 @@ elemanlarla interaksiyona girip işlemleri yapar.
 
 @dotfile dot/stack-machine.dot
 
-Bir önceki bölümde incelediğimizden daha basit bir ifade üzerinden gidelim:
-`(2 + 4) / (1 + 2)`.
+GNU dc! Stack machine'den daha geniş bir kapsama sahip olsa da, stack machine
+olarak kullanılabilir. Bazı Linux dağıtımlarında yüklü geliyor,
+`apt install dc` diyerek de indirebilirsiniz. Terminalde `dc -` ile başlayıp
+GNU dc'ye aşağıdaki girdiyi verelim:
+
+```py
+2  # push 2
+4  # push 4
++  # pop (4), pop (2), push 2 + 4
+1  # push 1
+2  # push 2
++  # pop (2), pop (1), push 1 + 2
+/  # pop (3), pop (6), push 6 / 2
+p  # pop (2), print 2
+```
+
+Input tape'i `2, 4, +, 1, 2, +, /, p` olan bir stack machine'ı çalıştırdık.
+Peki bu neyi ifade ediyordu? `(2 + 4) / (1 + 2)` ifadesini yakından
+inceleyelim:
 
 @dotfile dot/basic-expr.dot
 
