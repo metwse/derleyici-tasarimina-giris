@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['inspect_5fstmts_0',['inspect_stmts',['../structchunk.html#a83a35b770c786be0922b9daf62ec0bc8',1,'chunk']]]
+  ['inspect_5fchunks_0',['inspect_chunks',['../structchunk.html#a5b69a18be87622af021d5f8818bee0c6',1,'chunk']]]
 ];

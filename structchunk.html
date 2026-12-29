@@ -83,15 +83,17 @@ $(function() {
 <div class="dynheader">
 chunk için işbirliği (collaboration) şeması:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="structchunk__coll__graph.svg" width="132" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="structchunk__coll__graph.svg" width="314" height="339"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a href="graph_legend.html">lejant</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Özellikler(attribute)</h2></td></tr>
 <tr class="memitem:aa7cacd93aee58dbda61564a45155d088" id="r_aa7cacd93aee58dbda61564a45155d088"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="structstack.html">stack</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structchunk.html#aa7cacd93aee58dbda61564a45155d088">bytes</a></td></tr>
 <tr class="separator:aa7cacd93aee58dbda61564a45155d088"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a83a35b770c786be0922b9daf62ec0bc8" id="r_a83a35b770c786be0922b9daf62ec0bc8"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="structstack.html">stack</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structchunk.html#a83a35b770c786be0922b9daf62ec0bc8">inspect_stmts</a></td></tr>
-<tr class="separator:a83a35b770c786be0922b9daf62ec0bc8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b69a18be87622af021d5f8818bee0c6" id="r_a5b69a18be87622af021d5f8818bee0c6"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="structstack.html">stack</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structchunk.html#a5b69a18be87622af021d5f8818bee0c6">inspect_chunks</a></td></tr>
+<tr class="separator:a5b69a18be87622af021d5f8818bee0c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa07e5a5aab80441b2f82ec2613444a7a" id="r_aa07e5a5aab80441b2f82ec2613444a7a"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="structstmt.html">stmt</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structchunk.html#aa07e5a5aab80441b2f82ec2613444a7a">stmt</a></td></tr>
+<tr class="separator:aa07e5a5aab80441b2f82ec2613444a7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Ayrıntılı tanımlama</h2>
 <div class="textblock"><p>Compile edilmiş C-minus kod bloğu. </p>
@@ -115,20 +117,37 @@ Public Özellikler(attribute)</h2></td></tr>
 
 </div>
 </div>
-<a id="a83a35b770c786be0922b9daf62ec0bc8" name="a83a35b770c786be0922b9daf62ec0bc8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a83a35b770c786be0922b9daf62ec0bc8">&#9670;&#160;</a></span>inspect_stmts</h2>
+<a id="a5b69a18be87622af021d5f8818bee0c6" name="a5b69a18be87622af021d5f8818bee0c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b69a18be87622af021d5f8818bee0c6">&#9670;&#160;</a></span>inspect_chunks</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">struct <a class="el" href="structstack.html">stack</a> chunk::inspect_stmts</td>
+          <td class="memname">struct <a class="el" href="structstack.html">stack</a> chunk::inspect_chunks</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>inspect keywordü için tutulan statementler </p>
+<p>inspect keywordü için tutulan chunk'lar </p>
 
 <p class="definition"><a class="el" href="interpreter_8h_source.html">interpreter.h</a> dosyasının <a class="el" href="interpreter_8h_source.html#l00029">29</a> numaralı satırında tanımlanmıştır.</p>
+
+</div>
+</div>
+<a id="aa07e5a5aab80441b2f82ec2613444a7a" name="aa07e5a5aab80441b2f82ec2613444a7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa07e5a5aab80441b2f82ec2613444a7a">&#9670;&#160;</a></span>stmt</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct <a class="el" href="structstmt.html">stmt</a>* chunk::stmt</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>orijinal statement </p>
+
+<p class="definition"><a class="el" href="interpreter_8h_source.html">interpreter.h</a> dosyasının <a class="el" href="interpreter_8h_source.html#l00031">31</a> numaralı satırında tanımlanmıştır.</p>
 
 </div>
 </div>

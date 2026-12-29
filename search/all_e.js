@@ -11,7 +11,7 @@ var searchData=
   ['stack_5fpop_8',['stack_pop',['../containers_8h.html#a34d1a32b67de7cda86d796764ce32628',1,'containers.h']]],
   ['stack_5fpush_9',['stack_push',['../containers_8h.html#a573d3fa70cdf10e5cbd4b2ed5d41222d',1,'containers.h']]],
   ['stack_5ftop_10',['stack_top',['../containers_8h.html#a9193bfd37b7c928b6a440c5f10d1fcfd',1,'containers.h']]],
-  ['stmt_11',['stmt',['../structstmt.html',1,'']]],
+  ['stmt_11',['stmt',['../structstmt.html',1,'stmt'],['../structchunk.html#aa07e5a5aab80441b2f82ec2613444a7a',1,'chunk::stmt']]],
   ['stmt_5ffree_12',['stmt_free',['../ast_8h.html#a458f0173ed568a90aaeb6aeeeb2297db',1,'ast.h']]],
   ['stmt_5fty_13',['stmt_ty',['../structstmt.html#afe3dfe9f1c7753bcc8f3570fdc4ac138',1,'stmt']]]
 ];

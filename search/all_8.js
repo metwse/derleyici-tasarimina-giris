@@ -2,7 +2,7 @@ var searchData=
 [
   ['i̇fade_20ederiz_0',['Algoritmaları Tree Olarak Nasıl İfade Ederiz?',['../00_page.html',1,'']]],
   ['inspect_2eh_1',['inspect.h',['../inspect_8h.html',1,'']]],
-  ['inspect_5fstmts_2',['inspect_stmts',['../structchunk.html#a83a35b770c786be0922b9daf62ec0bc8',1,'chunk']]],
+  ['inspect_5fchunks_2',['inspect_chunks',['../structchunk.html#a5b69a18be87622af021d5f8818bee0c6',1,'chunk']]],
   ['instructions_2eh_3',['instructions.h',['../instructions_8h.html',1,'']]],
   ['interpreter_4',['interpreter',['../01_page.html',1,'Bytecode Interpreter'],['../structinterpreter.html',1,'interpreter']]],
   ['interpreter_2eh_5',['interpreter.h',['../interpreter_8h.html',1,'']]],
