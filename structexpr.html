@@ -1,0 +1,307 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Derleyici Tasarımına Giriş: expr Yapı(Struct) Referans</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Derleyici Tasarımına Giriş
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Oluşturan Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Ara');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Yüklüyor...</div>
+<div class="SRStatus" id="Searching">Arıyor...</div>
+<div class="SRStatus" id="NoMatches">Eşleşme Yok</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Tipler</a> &#124;
+<a href="#pub-attribs">Public Özellikler(attribute)</a> &#124;
+<a href="structexpr-members.html">Tüm üyelerin listesi</a>  </div>
+  <div class="headertitle"><div class="title">expr Yapı(Struct) Referans</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Bir expression node'u.  
+ <a href="structexpr.html#details">Ayrıntılar...</a></p>
+
+<p><code>#include &lt;<a class="el" href="ast_8h_source.html">ast.h</a>&gt;</code></p>
+<div class="dynheader">
+expr için işbirliği (collaboration) şeması:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="structexpr__coll__graph.svg" width="122" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a href="graph_legend.html">lejant</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Tipler</h2></td></tr>
+<tr class="memitem:a7337b0c0315ac8344886125c15c91064" id="r_a7337b0c0315ac8344886125c15c91064"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structexpr.html#a7337b0c0315ac8344886125c15c91064">expr_ty</a> { <b>EXPR_BINARY_OP</b>
+, <b>EXPR_UNARY_OP</b>
+, <b>EXPR_NUM</b>
+, <b>EXPR_VAR</b>
+ }</td></tr>
+<tr class="separator:a7337b0c0315ac8344886125c15c91064"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Özellikler(attribute)</h2></td></tr>
+<tr class="memitem:a5abd458c9cad319da0df6d8e9b31e247" id="r_a5abd458c9cad319da0df6d8e9b31e247"><td class="memItemLeft" align="right" valign="top">enum <a class="el" href="structexpr.html#a7337b0c0315ac8344886125c15c91064">expr::expr_ty</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a></td></tr>
+<tr class="separator:a5abd458c9cad319da0df6d8e9b31e247"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4f6723897c29ec0693c0a233acc169e" id="r_ad4f6723897c29ec0693c0a233acc169e"><td class="memItemLeft" ><a id="ad4f6723897c29ec0693c0a233acc169e" name="ad4f6723897c29ec0693c0a233acc169e"></a>
+union {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acff986d576a3b1c0038cc88ab6578ecc" id="r_acff986d576a3b1c0038cc88ab6578ecc"><td class="memItemLeft" >
+&#160;&#160;&#160;struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:aa800e33cf63fb2daf512980687226dff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a50aad15092cec00ab78251f6afc43f" id="r_a3a50aad15092cec00ab78251f6afc43f"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <br />
+&#160;&#160;<b>EXPR_BINARY_OP_ADD</b>
+, <b>EXPR_BINARY_OP_SUB</b>
+, <b>EXPR_BINARY_OP_MUL</b>
+, <b>EXPR_BINARY_OP_DIV</b>
+, <br />
+&#160;&#160;<b>EXPR_BINARY_OP_MOD</b>
+, <b>EXPR_BINARY_OP_EQ</b>
+, <b>EXPR_BINARY_OP_NOTEQ</b>
+, <b>EXPR_BINARY_OP_LT</b>
+, <br />
+&#160;&#160;<b>EXPR_BINARY_OP_LTEQ</b>
+, <b>EXPR_BINARY_OP_GT</b>
+, <b>EXPR_BINARY_OP_GTEQ</b>
+<br />
+ }</td></tr>
+<tr class="separator:a3a50aad15092cec00ab78251f6afc43f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2677ef5baf9c126ee71aa447db110b9" id="r_ac2677ef5baf9c126ee71aa447db110b9"><td class="memItemLeft" >
+&#160;&#160;&#160;&#160;&#160;&#160;enum expr:: { ... } &#160;&#160;&#160;<b>ty</b>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:ac2677ef5baf9c126ee71aa447db110b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefc35e29a54c7b08c63206624174b6a5" id="r_aefc35e29a54c7b08c63206624174b6a5"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;struct <a class="el" href="structexpr.html">expr</a> *&#160;&#160;&#160;<a class="el" href="structexpr.html#acf9f0eed22e3b53523b75d27f7d52610">lhs</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:aefc35e29a54c7b08c63206624174b6a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b3d4e6e80262bb5d640963d85a76d94" id="r_a9b3d4e6e80262bb5d640963d85a76d94"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;struct <a class="el" href="structexpr.html">expr</a> *&#160;&#160;&#160;<a class="el" href="structexpr.html#ad8821c8297b9a020a1c4961a961ad419">rhs</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a9b3d4e6e80262bb5d640963d85a76d94"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acff986d576a3b1c0038cc88ab6578ecc" id="r_acff986d576a3b1c0038cc88ab6578ecc"><td class="memItemLeft" valign="top">&#160;&#160;&#160;}&#160;&#160;&#160;<b>binary_op</b>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:acff986d576a3b1c0038cc88ab6578ecc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a011000e50d58c77d7502cf5db404f034" id="r_a011000e50d58c77d7502cf5db404f034"><td class="memItemLeft" >
+&#160;&#160;&#160;struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a882a000f830dd2ac5b009620e5499f35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6cc5ecc28df13e19ac3fd6287186c03" id="r_ad6cc5ecc28df13e19ac3fd6287186c03"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <b>EXPR_UNARY_OP_NEG</b>
+, <b>EXPR_UNARY_OP_NOT</b>
+ }</td></tr>
+<tr class="separator:ad6cc5ecc28df13e19ac3fd6287186c03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a112c43ced58ecfe22cde0c4ce238a5b7" id="r_a112c43ced58ecfe22cde0c4ce238a5b7"><td class="memItemLeft" >
+&#160;&#160;&#160;&#160;&#160;&#160;enum expr:: { ... } &#160;&#160;&#160;<b>ty</b>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a112c43ced58ecfe22cde0c4ce238a5b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a843df6778a5b1e6377079b7121fa0aa4" id="r_a843df6778a5b1e6377079b7121fa0aa4"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;struct <a class="el" href="structexpr.html">expr</a> *&#160;&#160;&#160;<a class="el" href="structexpr.html#ab4f58a0d6ac5857eaf668e49296c27cf">value</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a843df6778a5b1e6377079b7121fa0aa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a011000e50d58c77d7502cf5db404f034" id="r_a011000e50d58c77d7502cf5db404f034"><td class="memItemLeft" valign="top">&#160;&#160;&#160;}&#160;&#160;&#160;<b>unary_op</b>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a011000e50d58c77d7502cf5db404f034"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a654b533907ac6e0687441904a493c304" id="r_a654b533907ac6e0687441904a493c304"><td class="memItemLeft" >&#160;&#160;&#160;double&#160;&#160;&#160;<a class="el" href="structexpr.html#aaacff040ba6443f58199e594c5eb909a">num</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a654b533907ac6e0687441904a493c304"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f30ea250f12502fb543b215f94c0db3" id="r_a0f30ea250f12502fb543b215f94c0db3"><td class="memItemLeft" >
+&#160;&#160;&#160;struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:aa2f2a2ae79e88623ca4171e3d77fdf95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b71b362240e6e441b04971e56191836" id="r_a6b71b362240e6e441b04971e56191836"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;const char *&#160;&#160;&#160;<a class="el" href="structexpr.html#ab204afab5df508760f1460f5d9d8b6b2">var_name</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a6b71b362240e6e441b04971e56191836"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab027fa17ada862cbf268bd4e6dc97805" id="r_ab027fa17ada862cbf268bd4e6dc97805"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;size_t&#160;&#160;&#160;<a class="el" href="structexpr.html#a6bd20a50f559c8ba73b2b8f70b7b33e6">var_name_len</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:ab027fa17ada862cbf268bd4e6dc97805"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f30ea250f12502fb543b215f94c0db3" id="r_a0f30ea250f12502fb543b215f94c0db3"><td class="memItemLeft" valign="top">&#160;&#160;&#160;}&#160;&#160;&#160;<b>var</b>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a0f30ea250f12502fb543b215f94c0db3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4f6723897c29ec0693c0a233acc169e" id="r_ad4f6723897c29ec0693c0a233acc169e"><td class="memItemLeft" valign="top">};&#160;</td><td class="memItemRight" valign="bottom">&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:ad4f6723897c29ec0693c0a233acc169e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Ayrıntılı tanımlama</h2>
+<div class="textblock"><p>Bir expression node'u. </p>
+<p>C-minus'ta expressionlar, evaluate edilerek bir değer üreten matematiksel ifadelerdir. </p>
+
+<p class="definition"><a class="el" href="ast_8h_source.html">ast.h</a> dosyasının <a class="el" href="ast_8h_source.html#l00076">76</a> numaralı satırında tanımlanmıştır.</p>
+</div><h2 class="groupheader">Üye Enümerasyon Dokümantasyonu</h2>
+<a id="a7337b0c0315ac8344886125c15c91064" name="a7337b0c0315ac8344886125c15c91064"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7337b0c0315ac8344886125c15c91064">&#9670;&#160;</a></span>expr_ty</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="structexpr.html#a7337b0c0315ac8344886125c15c91064">expr::expr_ty</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Node'un tipi. </p>
+
+<p class="definition"><a class="el" href="ast_8h_source.html">ast.h</a> dosyasının <a class="el" href="ast_8h_source.html#l00078">78</a> numaralı satırında tanımlanmıştır.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Üye Veri Dokümantasyonu</h2>
+<a id="acf9f0eed22e3b53523b75d27f7d52610" name="acf9f0eed22e3b53523b75d27f7d52610"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf9f0eed22e3b53523b75d27f7d52610">&#9670;&#160;</a></span>lhs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct <a class="el" href="structexpr.html">expr</a>* expr::lhs</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition"><a class="el" href="ast_8h_source.html">ast.h</a> dosyasının <a class="el" href="ast_8h_source.html#l00097">97</a> numaralı satırında tanımlanmıştır.</p>
+
+</div>
+</div>
+<a id="aaacff040ba6443f58199e594c5eb909a" name="aaacff040ba6443f58199e594c5eb909a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaacff040ba6443f58199e594c5eb909a">&#9670;&#160;</a></span>num</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double expr::num</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition"><a class="el" href="ast_8h_source.html">ast.h</a> dosyasının <a class="el" href="ast_8h_source.html#l00110">110</a> numaralı satırında tanımlanmıştır.</p>
+
+</div>
+</div>
+<a id="ad8821c8297b9a020a1c4961a961ad419" name="ad8821c8297b9a020a1c4961a961ad419"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8821c8297b9a020a1c4961a961ad419">&#9670;&#160;</a></span>rhs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct <a class="el" href="structexpr.html">expr</a>* expr::rhs</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition"><a class="el" href="ast_8h_source.html">ast.h</a> dosyasının <a class="el" href="ast_8h_source.html#l00098">98</a> numaralı satırında tanımlanmıştır.</p>
+
+</div>
+</div>
+<a id="a5abd458c9cad319da0df6d8e9b31e247" name="a5abd458c9cad319da0df6d8e9b31e247"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5abd458c9cad319da0df6d8e9b31e247">&#9670;&#160;</a></span>ty</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="structexpr.html#a7337b0c0315ac8344886125c15c91064">expr::expr_ty</a> expr::ty</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Node'un tipi. </p>
+
+</div>
+</div>
+<a id="ab4f58a0d6ac5857eaf668e49296c27cf" name="ab4f58a0d6ac5857eaf668e49296c27cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4f58a0d6ac5857eaf668e49296c27cf">&#9670;&#160;</a></span>value</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct <a class="el" href="structexpr.html">expr</a>* expr::value</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition"><a class="el" href="ast_8h_source.html">ast.h</a> dosyasının <a class="el" href="ast_8h_source.html#l00107">107</a> numaralı satırında tanımlanmıştır.</p>
+
+</div>
+</div>
+<a id="ab204afab5df508760f1460f5d9d8b6b2" name="ab204afab5df508760f1460f5d9d8b6b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab204afab5df508760f1460f5d9d8b6b2">&#9670;&#160;</a></span>var_name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* expr::var_name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition"><a class="el" href="ast_8h_source.html">ast.h</a> dosyasının <a class="el" href="ast_8h_source.html#l00113">113</a> numaralı satırında tanımlanmıştır.</p>
+
+</div>
+</div>
+<a id="a6bd20a50f559c8ba73b2b8f70b7b33e6" name="a6bd20a50f559c8ba73b2b8f70b7b33e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bd20a50f559c8ba73b2b8f70b7b33e6">&#9670;&#160;</a></span>var_name_len</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t expr::var_name_len</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition"><a class="el" href="ast_8h_source.html">ast.h</a> dosyasının <a class="el" href="ast_8h_source.html#l00114">114</a> numaralı satırında tanımlanmıştır.</p>
+
+</div>
+</div>
+<hr/>Bu yapı(struct) için dokümantasyon aşağıdaki dosyadan üretilmiştir:<ul>
+<li>cm/include/<a class="el" href="ast_8h_source.html">ast.h</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Oluşturan&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

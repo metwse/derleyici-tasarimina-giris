@@ -1,0 +1,7 @@
+<map id="stmt" name="stmt">
+<area shape="rect" id="Node000001" title="Bir statement node&#39;u." alt="" coords="5,167,57,195"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="68,163,79,169,83,181,81,191,73,197,53,198,52,193,71,192,76,188,78,181,75,173,68,168"/>
+<area shape="rect" id="Node000002" href="$structexpr.html" title="Bir expression node&#39;u." alt="" coords="6,17,56,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="34,60,34,167,28,167,28,61"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="71,17,80,23,83,31,80,39,74,44,58,45,55,41,72,39,76,35,78,31,76,26,73,23"/>
+</map>

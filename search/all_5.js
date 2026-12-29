@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['her_20yerde_0',['Yazılım dilleri her yerde',['../index.html#mainpage_languages_are_everywhere_subsec',1,'']]]
+  ['fprint_5fast_0',['fprint_ast',['../inspect_8h.html#ab9ae9315d0f4f9702323999bf5d17819',1,'inspect.h']]]
 ];

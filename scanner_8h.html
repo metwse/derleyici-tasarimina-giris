@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Derleyici Tasarımına Giriş: cm/include/scanner.h Dosya Referansı</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Derleyici Tasarımına Giriş
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Oluşturan Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Ara');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Yüklüyor...</div>
+<div class="SRStatus" id="Searching">Arıyor...</div>
+<div class="SRStatus" id="NoMatches">Eşleşme Yok</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d7b5bb5cd8e90d41c790b682ecdfe718.html">cm</a></li><li class="navelem"><a class="el" href="dir_6f2bf3d3bdd70a74f972fb061b2c6a8d.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Fonksiyonlar</a>  </div>
+  <div class="headertitle"><div class="title">scanner.h Dosya Referansı</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Scanner.  
+<a href="#details">Ayrıntılar...</a></p>
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+scanner.h için içerme bağımlılık grafiği:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="scanner_8h__incl.svg" width="190" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="scanner_8h_source.html">Bu dosyanın kaynak koduna git.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Fonksiyonlar</h2></td></tr>
+<tr class="memitem:adc03492cc630f62652bc49b2a919f176" id="r_adc03492cc630f62652bc49b2a919f176"><td class="memItemLeft" align="right" valign="top"><a id="adc03492cc630f62652bc49b2a919f176" name="adc03492cc630f62652bc49b2a919f176"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>peek_keyword</b> (const char **source, const char *keyword)</td></tr>
+<tr class="memdesc:adc03492cc630f62652bc49b2a919f176"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bir sonraki keyword'ü doğrular. <br /></td></tr>
+<tr class="separator:adc03492cc630f62652bc49b2a919f176"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf9b09849152542ad806e69fd2826ce5" id="r_adf9b09849152542ad806e69fd2826ce5"><td class="memItemLeft" align="right" valign="top"><a id="adf9b09849152542ad806e69fd2826ce5" name="adf9b09849152542ad806e69fd2826ce5"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>consume_keyword</b> (const char **source, const char *keyword)</td></tr>
+<tr class="memdesc:adf9b09849152542ad806e69fd2826ce5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bir sonraki keywordü doğrular, source'u günceller. <br /></td></tr>
+<tr class="separator:adf9b09849152542ad806e69fd2826ce5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa012c05e6eed4531cb654d5858eeddc8" id="r_aa012c05e6eed4531cb654d5858eeddc8"><td class="memItemLeft" align="right" valign="top"><a id="aa012c05e6eed4531cb654d5858eeddc8" name="aa012c05e6eed4531cb654d5858eeddc8"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>peek_punct</b> (const char **source, const char *punct)</td></tr>
+<tr class="memdesc:aa012c05e6eed4531cb654d5858eeddc8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bir sonraki punctuation'u doğrular. <br /></td></tr>
+<tr class="separator:aa012c05e6eed4531cb654d5858eeddc8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab44cb88a54a99a96a84ca17f3609573d" id="r_ab44cb88a54a99a96a84ca17f3609573d"><td class="memItemLeft" align="right" valign="top"><a id="ab44cb88a54a99a96a84ca17f3609573d" name="ab44cb88a54a99a96a84ca17f3609573d"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>consume_punct</b> (const char **source, const char *punct)</td></tr>
+<tr class="memdesc:ab44cb88a54a99a96a84ca17f3609573d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bir sonraki punctuation'u doğrular, source'u günceller. <br /></td></tr>
+<tr class="separator:ab44cb88a54a99a96a84ca17f3609573d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7eabda98b209edfb8d84022e89cf2292" id="r_a7eabda98b209edfb8d84022e89cf2292"><td class="memItemLeft" align="right" valign="top"><a id="a7eabda98b209edfb8d84022e89cf2292" name="a7eabda98b209edfb8d84022e89cf2292"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>peek_num</b> (const char **source, double *out_num)</td></tr>
+<tr class="memdesc:a7eabda98b209edfb8d84022e89cf2292"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bir sonraki sayıyı okur, okunan sayıyı <code>out_num</code> pointer'ına yazar. <br /></td></tr>
+<tr class="separator:a7eabda98b209edfb8d84022e89cf2292"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac3a22c7f1c82f2b15eba63e2634f675" id="r_aac3a22c7f1c82f2b15eba63e2634f675"><td class="memItemLeft" align="right" valign="top"><a id="aac3a22c7f1c82f2b15eba63e2634f675" name="aac3a22c7f1c82f2b15eba63e2634f675"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>consume_num</b> (const char **source, double *out_num)</td></tr>
+<tr class="memdesc:aac3a22c7f1c82f2b15eba63e2634f675"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bir sonraki sayıyı okur, okunan sayıyı <code>out_num</code> pointer'ına yazar, source'u günceller. <br /></td></tr>
+<tr class="separator:aac3a22c7f1c82f2b15eba63e2634f675"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73c47ad30924e7641ea9423791ed1322" id="r_a73c47ad30924e7641ea9423791ed1322"><td class="memItemLeft" align="right" valign="top"><a id="a73c47ad30924e7641ea9423791ed1322" name="a73c47ad30924e7641ea9423791ed1322"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>peek_ident</b> (const char **source, size_t *out_len)</td></tr>
+<tr class="memdesc:a73c47ad30924e7641ea9423791ed1322"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bir sonraki identifier'ı okur, uzunluğunu <code>out_len</code> pointer'ına yazar. <br /></td></tr>
+<tr class="separator:a73c47ad30924e7641ea9423791ed1322"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66fb0db6f42ebe09c67a5dbe6946ad32" id="r_a66fb0db6f42ebe09c67a5dbe6946ad32"><td class="memItemLeft" align="right" valign="top"><a id="a66fb0db6f42ebe09c67a5dbe6946ad32" name="a66fb0db6f42ebe09c67a5dbe6946ad32"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>consume_ident</b> (const char **source, size_t *out_len)</td></tr>
+<tr class="memdesc:a66fb0db6f42ebe09c67a5dbe6946ad32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bir sonraki identifier'ı okur, uzunluğunu <code>out_len</code> pointer'ına yazar, source'u günceller. <br /></td></tr>
+<tr class="separator:a66fb0db6f42ebe09c67a5dbe6946ad32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Ayrıntılı tanımlama</h2>
+<div class="textblock"><p>Scanner. </p>
+<p>Metin girdisinden keyword, identifier, sayı ya da punctuation çıkarmayı sağlayan yardımcı fonksiyonlar sağlar.</p>
+<p><a href="https://en.wikipedia.org/wiki/Lexical_analysis#Rule-based_programs">Lexeme</a>, scanner'ın girdi metnini sytax elemanlarına bölmesi sonucu oluşan string gruplarıdır.</p>
+<div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_lexical-analysis.svg" width="1211" height="178"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p>C-minus'un scanner implementasyonu, girdi üzerinde bir sonraki lexeme'nin uygun kategoride ve metinde olduğunu kontrol ederek girdi üzerinde ilerlemeyi sağlar. Örneğin grafikteki girdi,</p>
+<div class="fragment"><div class="line"><span class="keyword">const</span> <span class="keywordtype">char</span> *source = <span class="stringliteral">&quot;if (x==-1)&quot;</span></div>
+<div class="line"> </div>
+<div class="line">                          döndüğü değer, yeni source değeri</div>
+<div class="line"><a class="code hl_function" href="scanner_8h.html#adf9b09849152542ad806e69fd2826ce5">consume_keyword</a>(&amp;source, <span class="stringliteral">&quot;if&quot;</span>); <span class="comment">// true, &quot; (x==-1)&quot;</span></div>
+<div class="line"><a class="code hl_function" href="scanner_8h.html#ab44cb88a54a99a96a84ca17f3609573d">consume_punct</a>(&amp;source, <span class="stringliteral">&quot;(&quot;</span>);    <span class="comment">// true, &quot;x==-1)&quot;</span></div>
+<div class="line"><a class="code hl_function" href="scanner_8h.html#a66fb0db6f42ebe09c67a5dbe6946ad32">consume_ident</a>(&amp;source, ...);    <span class="comment">// true, &quot;==-1)&quot;</span></div>
+<div class="line"><a class="code hl_function" href="scanner_8h.html#ab44cb88a54a99a96a84ca17f3609573d">consume_punct</a>(&amp;source, <span class="stringliteral">&quot;==&quot;</span>);   <span class="comment">// true, &quot;-1)&quot;</span></div>
+<div class="line"><a class="code hl_function" href="scanner_8h.html#ab44cb88a54a99a96a84ca17f3609573d">consume_punct</a>(&amp;source, <span class="stringliteral">&quot;-&quot;</span>);    <span class="comment">// true, &quot;1)&quot;</span></div>
+<div class="line">...</div>
+<div class="ttc" id="ascanner_8h_html_a66fb0db6f42ebe09c67a5dbe6946ad32"><div class="ttname"><a href="scanner_8h.html#a66fb0db6f42ebe09c67a5dbe6946ad32">consume_ident</a></div><div class="ttdeci">bool consume_ident(const char **source, size_t *out_len)</div><div class="ttdoc">Bir sonraki identifier'ı okur, uzunluğunu out_len pointer'ına yazar, source'u günceller.</div></div>
+<div class="ttc" id="ascanner_8h_html_ab44cb88a54a99a96a84ca17f3609573d"><div class="ttname"><a href="scanner_8h.html#ab44cb88a54a99a96a84ca17f3609573d">consume_punct</a></div><div class="ttdeci">bool consume_punct(const char **source, const char *punct)</div><div class="ttdoc">Bir sonraki punctuation'u doğrular, source'u günceller.</div></div>
+<div class="ttc" id="ascanner_8h_html_adf9b09849152542ad806e69fd2826ce5"><div class="ttname"><a href="scanner_8h.html#adf9b09849152542ad806e69fd2826ce5">consume_keyword</a></div><div class="ttdeci">bool consume_keyword(const char **source, const char *keyword)</div><div class="ttdoc">Bir sonraki keywordü doğrular, source'u günceller.</div></div>
+</div><!-- fragment --><p>şeklindeki fonksion çağrılarıyla analiz edilebilir.</p>
+<p>Scanner, iki çeşit yardımcı fonksiyon sağlar:</p><ul>
+<li><code>consume_*</code>: lexeme'yi kontrol eder, source pointer'ı lexemeden bir sonraki char'a işaret edecek şekilde günceller.</li>
+<li><code>peek_*</code>: <code>consume_*</code> ile aynı mantıkla çalışır, ama source pointer'ı lexeme'nin üzerinde bırakır.</li>
+</ul>
+<p>Yani <code>source = "if ..."</code> durumunda, <code>peek_keyword(&amp;source, "if")</code>, source'u <code>"if ..."</code> olarak bırakır. </p>
+
+<p class="definition"><a class="el" href="scanner_8h_source.html">scanner.h</a> dosyasında tanımlanmıştır.</p>
+</div></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Oluşturan&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

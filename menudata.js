@@ -24,4 +24,16 @@
 */
 var menudata={children:[
 {text:"Ana Sayfa",url:"index.html"},
-{text:"İlgili Sayfalar",url:"pages.html"}]}
+{text:"İlgili Sayfalar",url:"pages.html"},
+{text:"Sınıflar",url:"annotated.html",children:[
+{text:"Sınıf Listesi",url:"annotated.html"},
+{text:"Sınıf İndeksi",url:"classes.html"},
+{text:"Sınıf Üyeleri",url:"functions.html",children:[
+{text:"Tümü",url:"functions.html"},
+{text:"Değişkenler",url:"functions_vars.html"},
+{text:"Enümerasyonlar",url:"functions_enum.html"}]}]},
+{text:"Dosyalar",url:"files.html",children:[
+{text:"Dosya Listesi",url:"files.html"},
+{text:"Dosya Üyeleri",url:"globals.html",children:[
+{text:"Tümü",url:"globals.html"},
+{text:"Fonksiyonlar",url:"globals_func.html"}]}]}]}
