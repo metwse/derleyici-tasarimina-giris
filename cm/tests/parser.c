@@ -1,5 +1,5 @@
 #include "../include/ast.h"
-#include "../include/debug.h"
+#include "../include/inspect.h"
 #include "../include/parser.h"
 
 #include <stdio.h>

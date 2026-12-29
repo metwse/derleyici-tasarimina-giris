@@ -76,7 +76,7 @@ static struct stmt *parse_stmt(const char **s)
 	if (consume_keyword(s, "if")) {
 		struct stmt *if_ = new_stmt;
 		if_->if_.cond = NULL;
-		if_->if_.opt_body = NULL;
+		if_->if_.opt_body = if_->if_.opt_else_body = NULL;
 
 		if_->ty = STMT_IF;
 
@@ -87,6 +87,11 @@ static struct stmt *parse_stmt(const char **s)
 
 		if_->if_.opt_body = parse_stmt(s);
 		unwrap_parse(if_->if_.opt_body, (stmt_free(if_)));
+
+		if (consume_keyword(s, "else")) {
+			if_->if_.opt_else_body = parse_stmt(s);
+			unwrap_parse(if_->if_.opt_else_body, (stmt_free(if_)));
+		}
 
 		return if_;
 	}
@@ -171,13 +176,13 @@ static struct expr *parse_expr(const char **s)
 
 static struct expr *parse_expr_binary_op(const char **s, enum op_precedence prec)
 {
-	const static char *op_str[3][7] = {
+	static const char *op_str[3][7] = {
 		[OP_COMPARISON] = { "==", "!=", "<=", "<", ">=", ">", NULL },
 		[OP_ADD] = { "+", "-", NULL },
 		[OP_MULT] = { "*", "/", "%", NULL },
 	};
 
-	const static int op_ty[3][6] = {
+	static const int op_ty[3][6] = {
 		[OP_COMPARISON] = {
 			EXPR_BINARY_OP_EQ, EXPR_BINARY_OP_NOTEQ,
 			EXPR_BINARY_OP_LTEQ, EXPR_BINARY_OP_LT,

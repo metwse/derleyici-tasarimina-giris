@@ -1,10 +1,25 @@
+/**
+ * @file ast.h
+ * @brief Abstract Syntax Tree (AST)
+ *
+ * C-minus dilini, bir ağaç olarak ifade etmemizi sağlayan struct'ları
+ * barındırır.
+ */
+
 #ifndef CM_AST_H
 #define CM_AST_H
 
 #include <stddef.h>
 
 
+/**
+ * @brief Bir statement node'u.
+ *
+ * Kaba hatlarıya statement'ler, kontrol akışını ve gerçekleşecek olayları
+ * ifade eder.
+ */
 struct stmt {
+	/** Node'un tipi. */
 	enum stmt_ty {
 		STMT_ASGN,
 		STMT_EXPR,
@@ -13,7 +28,7 @@ struct stmt {
 		STMT_PRINT,
 		STMT_SEQ,
 		STMT_WHILE,
-	} ty;
+	} ty /** Node'un tipi. */;
 
 	union {
 		struct {
@@ -29,6 +44,7 @@ struct stmt {
 		struct {
 			struct expr *cond;
 			struct stmt *opt_body;
+			struct stmt *opt_else_body;
 		} if_;
 
 		struct {
@@ -51,13 +67,20 @@ struct stmt {
 	};
 };
 
+/**
+ * @brief Bir expression node'u.
+ *
+ * C-minus'ta expressionlar, evaluate edilerek bir değer üreten matematiksel
+ * ifadelerdir.
+ */
 struct expr {
+	/** Node'un tipi. */
 	enum expr_ty {
 		EXPR_BINARY_OP,
 		EXPR_UNARY_OP,
 		EXPR_NUM,
 		EXPR_VAR,
-	} ty;
+	} ty /** Node'un tipi. */;
 
 	union {
 		struct {
@@ -94,7 +117,10 @@ struct expr {
 };
 
 
+/** @brief Statement'i, bütün children node'larıyla beraber temizler. */
 void stmt_free(struct stmt *);
+
+/** @brief Expression'u, bütün children node'larıyla beraber temizler. */
 void expr_free(struct expr *);
 
 

@@ -2,7 +2,7 @@
  * https://github.com/metwse/rdesc/blob/39a6b6708a42346559199ea20ac04481f88d6614/src/dump_cst.c */
 
 #include "../include/ast.h"
-#include "../include/debug.h"
+#include "../include/inspect.h"
 
 #include <assert.h>
 #include <stddef.h>
@@ -95,6 +95,7 @@ static void print_stmt(const struct stmt *stmt, params)
 		print_node("[if]");
 		print_expr(stmt->if_.cond, args);
 		print_stmt(stmt->if_.opt_body, args);
+		print_stmt(stmt->if_.opt_else_body, args);
 		break;
 
 	case STMT_INSPECT:

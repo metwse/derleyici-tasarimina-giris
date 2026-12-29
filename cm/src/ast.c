@@ -20,6 +20,7 @@ void stmt_free(struct stmt *stmt)
 	case STMT_IF:
 		expr_free(stmt->if_.cond);
 		stmt_free(stmt->if_.opt_body);
+		stmt_free(stmt->if_.opt_else_body);
 		break;
 
 	case STMT_INSPECT:
