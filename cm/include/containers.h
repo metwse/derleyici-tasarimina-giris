@@ -57,8 +57,15 @@ void stack_destroy(struct stack *stack);
 /** @brief En üstteki elemanı (`top`) stack'ten silip döner. */
 void *stack_pop(struct stack *stack);
 
-/** @brief stack'in en üstüne elamanı ekler. */
-void stack_push(struct stack *stack, void *item);
+/** @brief En üstteki n elemanı stack'ten silip döner. */
+void *stack_multipop(struct stack *stack, size_t item_count);
+
+/** @brief stack'in en üstüne elemanı ekler ve ona olan bir pointer döner. */
+void *stack_push(struct stack *stack, void *item);
+
+/** @brief stack'in en üstüne elemanları ekler, eklenen ilk elemana ait
+ * pointer'ı döner. */
+void *stack_multipush(struct stack *stack, void *items, size_t item_count);
 
 /** @brief stack'in en üstündeki elemanı döner. */
 void *stack_top(struct stack *stack);

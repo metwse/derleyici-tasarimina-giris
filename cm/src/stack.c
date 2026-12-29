@@ -23,28 +23,39 @@ void stack_destroy(struct stack *s)
 
 void *stack_pop(struct stack *s)
 {
-	assert(s->len && "stack underflow");
+	return stack_multipop(s, 1);
+}
 
-	void *item = stack_at(s, s->len - 1);
+void *stack_multipop(struct stack *s, size_t item_count)
+{
+	assert(s->len >= item_count && "stack underflow");
 
-	s->len--;
+	void *item = stack_at(s, s->len - item_count);
+
+	s->len -= item_count;
 
 	return item;
 }
 
-void stack_push(struct stack *s, void *item)
+void *stack_push(struct stack *s, void *item)
 {
-	if (s->len == s->cap) {
+	return stack_multipush(s, item, 1);
+}
+
+void *stack_multipush(struct stack *s, void *items, size_t item_count)
+{
+	while (s->len + item_count >= s->cap) {
 		s->cap *= 2;
 
-		s->data = realloc(s->data,
-					s->cap * s->item_size);
+		s->data = realloc(s->data, s->cap * s->item_size);
 	}
 
-	memcpy(&s->data[s->len * s->item_size],
-	       item, s->item_size);
+	void *bottom = stack_at(s, s->len);
+	memcpy(bottom, items, s->item_size * item_count);
 
-	s->len++;
+	s->len += item_count;
+
+	return bottom;
 }
 
 void *stack_top(struct stack *s)
