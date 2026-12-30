@@ -24,7 +24,7 @@ GNU dc'ye aşağıdaki girdiyi verelim:
 n  # pop (2), print 2
 ```
 
-Input tape'i `2, 4, +, 1, 2, +, /, p` olan bir stack machine'i çalıştırdık.
+Input tape'i `2, 4, +, 1, 2, +, /, n` olan bir stack machine'i çalıştırdık.
 Peki bu neyi ifade ediyordu? `(2 + 4) / (1 + 2)` ifadesini yakından
 inceleyelim:
 

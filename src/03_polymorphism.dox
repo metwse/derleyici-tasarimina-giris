@@ -1,7 +1,7 @@
 /**
 @page 03_polymorphism Polymorphism
 
-Bir union ve bir enum'ı, bir structta bir araya getirerek *tip + değer* tutan
+Bir union ve bir enum'ı, bir struct'ta bir araya getirerek *tip + değer* tutan
 bir değişken implement edeceğiz.
 
 <b>Problem:</b> Bir AST node'u bazen sayı, bazen toplam, bazen de negatif alma
@@ -37,13 +37,13 @@ struct expr_add {
 
 union expr_data {
     double num;
-    struct epxr_add add;
-    dobule neg;
+    struct expr_add add;
+    double neg;
 };
 ```
 
 <a href="https://www.w3schools.com/c/c_unions.php">Union</a>, birden fazla
-tiplerden birinde değer alabilen tiptir:
+tipten birinde değer alabilen tiptir:
 
 ```c
 union expr_data e;
@@ -74,27 +74,27 @@ enum expr_ty { // tip
 
 union expr_data { // değer
     double num;
-    struct epxr_add add;
-    dobule neg;
+    struct expr_add add;
+    double neg;
 };
 
 struct expr {
     enum expr_ty ty;
     union expr_data data;
-}
+};
 
 // expression sonucunu yazdıracak örnek bir fonksiyon
 void print_result(struct expr *e)
 {
-    struct (e->ty) {
+    switch (e->ty) {
     case EXPR_NUM:
-        printf("%lf\n", e->data.num);
+        printf("%g\n", e->data.num);
         break;
     case EXPR_ADD:
-        printf("%lf\n", e->data.add.lhs + e->data.add.rhs);
+        printf("%g\n", e->data.add.lhs + e->data.add.rhs);
         break;
     case EXPR_NEG:
-        printf("%lf\n", e->data.neg);
+        printf("%g\n", -e->data.neg);
         break;
     }
 }
@@ -139,7 +139,9 @@ struct expr {
             struct expr *lhs, *rhs;
         } add;
 
-        double neg;
+        struct {
+            struct expr *value;
+        } neg;
     };  // (4)
 };
 ```
@@ -149,10 +151,10 @@ Kodda işaretlediğim yerlere dikkat çekmek istiyorum:
 1. Bu aslında normal enum tanımlamakla aynı şey, sadece struct'ın içine yazdık.
 2. Union tipine isim vermedik! Burada isimsiz bir tanım oldu. Önceki örnekte
    expr_data demiştik bu tipe.
-3. Bezner şekilde, add için tanımladığımız struct'ın da tip adı yok. Her tipe
+3. Benzer şekilde, add için tanımladığımız struct'ın da tip adı yok. Her tipe
    isim verme derdinden bizi kurtarıyor bu tanım.
 4. En garip kısım burası olabilir: field'a isim vermedik! Bu, C'ye 2011
-   standardında genel bir özellik.
+   standardıyla (C11) gelen bir özellik.
 
 İlk enum + union tanımımızda sürekli `data` field'ını kullanıyorduk. Bu sefer
 data field'ına isim vermediğimiz için:
@@ -161,7 +163,7 @@ data field'ına isim vermediğimiz için:
 // bu değişken, hem expression'un tipini tutuyor, hem de değerini
 struct expr e;
 
-// direkt e.num kullarak erişebiliyoruz! isim vermediğimiz union field'ı,
+// direkt e.num kullanarak erişebiliyoruz! isim vermediğimiz union field'ı,
 // önceki tanımla aynı çalışıyor, ancak .data yazmamıza gerek yok!
 e.ty = EXPR_NUM;
 e.num = 1;
@@ -205,7 +207,7 @@ struct expr add = {
     .binary_op = {
         .ty = EXPR_BINARY_OP_ADD,
         .lhs = &num1,
-        .rhs = &num2;
+        .rhs = &num2,
     }
 };
 struct stmt print = {

@@ -23,7 +23,7 @@ lazım*.
 @subsection mainpage_languages_are_everywhere_subsec Yazılım dilleri her yerde
 
 Herhangi bir programa "text format" hâlinde verdiğiniz neredeyse her şey
-aslında bir nevi yazılım dili! Jargonda "domain-spesific language" (DSL) olarak
+aslında bir nevi yazılım dili! Jargonda "domain-specific language" (DSL) olarak
 geçen, küçük bir işi yapmak için tasarlanmış diller epey yaygın:
 
 `JSON`, `YAML`, `Bash`, `Batch`, `INI`, `CSS`, `HTML`, `SPICE Netlist`, `SQL`,
