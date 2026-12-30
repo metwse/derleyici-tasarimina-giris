@@ -7,7 +7,7 @@ TEST_DIR = tests
 
 CPPFLAGS := $(CPPFLAGS) -MMD -MD
 
-CFLAGS := $(CFLAGS) -std=c11 -Wall -Wextra -pedantic -fPIC -DLIBFUN_ASSERTIONS -O0 -g3
+CFLAGS := $(CFLAGS) -std=c11 -Wall -Wextra -pedantic -fPIC -O0 -g3
 
 LDFLAGS := $(LDFLAGS) -lm
 
@@ -30,10 +30,10 @@ all: $(TARGET) $(TEST_TARGETS)
 
 
 # Library & test targets.
-$(TARGET): $(OBJS) $(LIBFUN)
+$(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(CPPFLAGS) $(LDFLAGS)
 
-$(TARGET_DIR)/%.test: $(OBJ_DIR)/%.test.o $(LIB_OBJS) $(LIBFUN)
+$(TARGET_DIR)/%.test: $(OBJ_DIR)/%.test.o $(LIB_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(CPPFLAGS) $(LDFLAGS)
 
 
@@ -54,6 +54,6 @@ $(TARGET_DIR)%/:
 clean:
 	$(RM) -r $(TARGET_DIR)
 
-.PHONY: clean clean-vendor default all
+.PHONY: clean default all
 
 -include $(wildcard $(OBJ_DIR)/*.d)

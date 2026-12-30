@@ -22,24 +22,7 @@ enum opcode {
 
 	OP_SETVAR, OP_GETVAR,
 
-	OP_JNZ, OP_J
-};
-
-static const char *instructions[] = {
-	"num",
-
-	"add", "sub",
-	"mul", "div",
-	"mod",
-
-	"eq", "lt", "gt",
-	"not", "neg",
-
-	"pop", "inspect", "print",
-
-	"setvar", "getvar",
-
-	"jnz", "j"
+	OP_JZ, OP_J
 };
 
 

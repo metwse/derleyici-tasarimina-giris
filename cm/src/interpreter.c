@@ -37,7 +37,7 @@ void interpreter_execute(struct interpreter *i, const struct chunk *c)
 #define binary_op(op) pop(a); pop(b); push(b op a)
 #define unary_op(op) pop(a); push(op a)
 
-	do {
+	while (idx < stack_len(&c->bytes)) {
 		char op_; read_byte(op_);
 		enum opcode op = op_;
 
@@ -52,7 +52,7 @@ void interpreter_execute(struct interpreter *i, const struct chunk *c)
 			if (inspect_chunk != NULL) {
 				fprintf(stderr, "Abstract syntax tree:\n");
 				fprint_ast(stderr, inspect_chunk->stmt);
-				fprintf(stderr, "Disassemly:\n");
+				fprintf(stderr, "\nDisassemly:\n");
 				fprint_disasm(stderr, inspect_chunk);
 			} else {
 				fprintf(stderr, "(nothing to inspect)\n");
@@ -77,17 +77,26 @@ void interpreter_execute(struct interpreter *i, const struct chunk *c)
 			break;
 		}
 
-		case OP_JNZ:
+		case OP_JZ:
 		case OP_J: {
 			int64_t offset; read_int64_t(offset);
-			/* TODO */
+
+			if (op == OP_J) {
+				idx += offset;
+			} else {
+				pop(a);
+				if (!a)
+					idx += offset;
+			}
+
 			break;
+		}
 
 		case OP_ADD: binary_op(+); break;
 		case OP_SUB: binary_op(-); break;
 		case OP_MUL: binary_op(*); break;
 		case OP_DIV: binary_op(/); break;
-		case OP_MOD: pop(a); pop(b); fmod(b, a); break;
+		case OP_MOD: pop(a); pop(b); push(fmod(b, a)); break;
 
 		case OP_EQ: binary_op(==); break;
 		case OP_LT: binary_op(<); break;
@@ -101,6 +110,5 @@ void interpreter_execute(struct interpreter *i, const struct chunk *c)
 			printf("%g\n", a);
 			break;
 		}
-		}
-	} while (idx < stack_len(&c->bytes));
+	}
 }

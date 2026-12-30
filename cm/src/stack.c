@@ -60,13 +60,21 @@ void *stack_multipush(struct stack *s, void *items, size_t item_count)
 
 void *stack_top(struct stack *s)
 {
-	return stack_at(s, s->len - 1);
+	return stack_peek(s, 0);
 }
 
 void *stack_at(struct stack *s, size_t index)
 {
 	return &s->data[index * s->item_size];
 }
+
+void *stack_peek(struct stack *s, size_t index)
+{
+	assert(s->len > 0 && "stack underflow");
+
+	return stack_at(s, stack_len(s) - index - 1);
+}
+
 
 size_t stack_len(const struct stack *s)
 {

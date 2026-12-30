@@ -6,7 +6,9 @@
 #include "interpreter.h"
 
 #include <assert.h>
+#include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 
 
 static void compile_expr(struct interpreter *i,
@@ -37,7 +39,6 @@ static void compile_expr(struct interpreter *i,
 		case EXPR_BINARY_OP_MOD:
 			emit_byte(OP_MOD);
 			break;
-
 		case EXPR_BINARY_OP_EQ:
 			emit_byte(OP_EQ);
 			break;
@@ -71,7 +72,7 @@ static void compile_expr(struct interpreter *i,
 			break;
 
 		case EXPR_UNARY_OP_NOT:
-			emit_byte(OP_NEG);
+			emit_byte(OP_NOT);
 			break;
 
 		}
@@ -112,9 +113,39 @@ static void compile_stmt(struct interpreter *i,
 		emit_byte(OP_POP);
 		break;
 
-	case STMT_IF:
-		/* TODO */
+	case STMT_IF: {
+		compile_expr(i, c, s->if_.cond);
+
+		emit_byte(OP_JZ);
+		emit_int64_t(0);
+		int64_t len_before_if_body = stack_len(&c->bytes);
+
+		compile_stmt(i, c, s->if_.opt_body);
+
+		int64_t len_before_else_body;
+		if (s->if_.opt_else_body != NULL) {
+			emit_byte(OP_J);
+			emit_int64_t(0);
+			len_before_else_body = stack_len(&c->bytes);
+		}
+
+		int64_t if_body_len =
+			stack_len(&c->bytes) - len_before_if_body;
+		void *jz_offset_operand =
+			stack_peek(&c->bytes, sizeof(int64_t) - 1 + if_body_len);
+		memcpy(jz_offset_operand, &if_body_len, sizeof(int64_t));
+
+		if (s->if_.opt_else_body != NULL) {
+			compile_stmt(i, c, s->if_.opt_else_body);
+
+			int64_t else_body_len =
+				stack_len(&c->bytes) - len_before_else_body;
+			void *j_offset_operand =
+				stack_peek(&c->bytes, sizeof(int64_t) - 1 + else_body_len);
+			memcpy(j_offset_operand, &else_body_len, sizeof(int64_t));
+		}
 		break;
+	}
 
 	case STMT_INSPECT:
 		emit_byte(OP_INSPECT);
@@ -140,9 +171,28 @@ static void compile_stmt(struct interpreter *i,
 		compile_stmt(i, c, s->seq.right);
 		break;
 
-	case STMT_WHILE:
-		/* TODO */
+	case STMT_WHILE: {
+		int64_t len_before_cond = stack_len(&c->bytes);
+
+		compile_expr(i, c, s->while_.cond);
+
+		emit_byte(OP_JZ);
+		emit_int64_t(0);
+		int64_t len_before_body = stack_len(&c->bytes);
+
+		compile_stmt(i, c, s->while_.opt_body);
+
+		emit_byte(OP_J);
+		emit_int64_t(len_before_cond - (stack_len(&c->bytes) + sizeof(int64_t)));
+
+		int64_t body_len =
+			stack_len(&c->bytes) - len_before_body;
+		void *jz_offset_operand =
+			stack_peek(&c->bytes, sizeof(int64_t) - 1 + body_len);
+		memcpy(jz_offset_operand, &body_len, sizeof(int64_t));
+
 		break;
+	}
 	}
 }
 

@@ -73,6 +73,9 @@ void *stack_top(struct stack *stack);
 /** @brief Baştan `index`inci elemanı döner. */
 void *stack_at(struct stack *stack, size_t index);
 
+/** @brief Sondan `index`inci elemanı döner. */
+void *stack_peek(struct stack *stack, size_t index);
+
 /** @brief Toplam eleman sayısını döner. */
 size_t stack_len(const struct stack *stack);
 
