@@ -83,7 +83,7 @@ $(function() {
 <div class="line">    <span class="keyword">struct </span><a class="code hl_struct" href="structexpr.html">expr</a> *value;  <span class="comment">// neg</span></div>
 <div class="line">};</div>
 <div class="ttc" id="astructexpr_html"><div class="ttname"><a href="structexpr.html">expr</a></div><div class="ttdoc">Bir expression node'u.</div><div class="ttdef"><b>Definition</b> <a href="ast_8h_source.html#l00076">ast.h:76</a></div></div>
-</div><!-- fragment --><p>Bunun iki sorunu var: Her node bütün tipler'e aynı anda yetecek alan kaplıyor ve hâlâ expr'ın tipini bilmiyoruz.</p>
+</div><!-- fragment --><p>Bunun iki sorunu var: Her node bütün tiplere aynı anda yetecek alan kaplıyor ve hâlâ expr'ın tipini bilmiyoruz.</p>
 <h2><a class="anchor" id="autotoc_md1"></a>
 İkinci çözüm:</h2>
 <p>Bir başka alternatif de <code>union</code> kullanmak:</p>
@@ -93,41 +93,57 @@ $(function() {
 <div class="line"> </div>
 <div class="line"><span class="keyword">union </span>expr_data {</div>
 <div class="line">    <span class="keywordtype">double</span> num;</div>
-<div class="line">    <span class="keyword">struct </span>epxr_add <a class="code hl_struct" href="structexpr.html">expr</a>;</div>
-<div class="line">    dobule neg_value;</div>
+<div class="line">    <span class="keyword">struct </span>epxr_add add;</div>
+<div class="line">    dobule neg;</div>
 <div class="line">};</div>
-</div><!-- fragment --><p><a href="https://www.w3schools.com/c/c_unions.php">Union</a>, birden farklı tiplerin birinde değer alabilen tiptir:</p>
+</div><!-- fragment --><p><a href="https://www.w3schools.com/c/c_unions.php">Union</a>, birden fazla tiplerden birinde değer alabilen tiptir:</p>
 <div class="fragment"><div class="line"><span class="keyword">union </span>expr_data e;</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// e, 1 tutuyor</span></div>
 <div class="line">e.num = 1;</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// e artık bir toplama işlemini tutuyor, 1&#39;in üzerine yazdı</span></div>
-<div class="line">e.expr = (<span class="keyword">struct </span>expr_add) { .lhs = 1, .rhs = 3 };</div>
+<div class="line">e.add = (<span class="keyword">struct </span>expr_add) { .lhs = 1, .rhs = 3 };</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// e bu sefer de negatifini alma işlemini tutuyor, toplama işleminin üzerine</span></div>
 <div class="line"><span class="comment">// yazdı</span></div>
-<div class="line">e.neg_value = 3;</div>
+<div class="line">e.neg = 3;</div>
 </div><!-- fragment --><p>Union'u bir enum'la birleştirdiğimizde, gerçek gücü öne çıkıyor:</p>
 <div class="fragment"><div class="line"><span class="keyword">struct </span>expr_add {</div>
-<div class="line">    <span class="keywordtype">double</span> lhs, rhs;  <span class="comment">// add</span></div>
+<div class="line">    <span class="keywordtype">double</span> lhs, rhs;</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">union </span>expr_data {</div>
-<div class="line">    <span class="keywordtype">double</span> num;</div>
-<div class="line">    <span class="keyword">struct </span>epxr_add <a class="code hl_struct" href="structexpr.html">expr</a>;</div>
-<div class="line">    dobule neg_value;</div>
-<div class="line">};</div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">enum</span> expr_ty {</div>
+<div class="line"><span class="keyword">enum</span> expr_ty { <span class="comment">// tip</span></div>
 <div class="line">    EXPR_NUM,</div>
 <div class="line">    EXPR_ADD,</div>
 <div class="line">    EXPR_NEG,</div>
 <div class="line">};</div>
 <div class="line"> </div>
+<div class="line"><span class="keyword">union </span>expr_data { <span class="comment">// değer</span></div>
+<div class="line">    <span class="keywordtype">double</span> num;</div>
+<div class="line">    <span class="keyword">struct </span>epxr_add add;</div>
+<div class="line">    dobule neg;</div>
+<div class="line">};</div>
+<div class="line"> </div>
 <div class="line"><span class="keyword">struct </span><a class="code hl_struct" href="structexpr.html">expr</a> {</div>
 <div class="line">    <span class="keyword">enum</span> <a class="code hl_enumeration" href="structexpr.html#a7337b0c0315ac8344886125c15c91064">expr_ty</a> <a class="code hl_variable" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a>;</div>
 <div class="line">    <span class="keyword">union </span>expr_data data;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// expression sonucunu yazdıracak örnek bir fonksiyon</span></div>
+<div class="line"><span class="keywordtype">void</span> print_result(<span class="keyword">struct</span> <a class="code hl_struct" href="structexpr.html">expr</a> *e)</div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">struct</span> (e-&gt;<a class="code hl_variable" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a>) {</div>
+<div class="line">    <span class="keywordflow">case</span> EXPR_NUM:</div>
+<div class="line">        printf(<span class="stringliteral">&quot;%lf\n&quot;</span>, e-&gt;data.num);</div>
+<div class="line">        <span class="keywordflow">break</span>;</div>
+<div class="line">    <span class="keywordflow">case</span> EXPR_ADD:</div>
+<div class="line">        printf(<span class="stringliteral">&quot;%lf\n&quot;</span>, e-&gt;data.add.lhs + e-&gt;data.add.rhs);</div>
+<div class="line">        <span class="keywordflow">break</span>;</div>
+<div class="line">    <span class="keywordflow">case</span> EXPR_NEG:</div>
+<div class="line">        printf(<span class="stringliteral">&quot;%lf\n&quot;</span>, e-&gt;data.neg);</div>
+<div class="line">        <span class="keywordflow">break</span>;</div>
+<div class="line">    }</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// bu değişken, hem expression&#39;un tipini tutuyor, hem de değerini</span></div>
@@ -136,6 +152,7 @@ $(function() {
 <div class="line"><span class="comment">// NUM tipinde:</span></div>
 <div class="line">e.<a class="code hl_variable" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a> = EXPR_NUM;</div>
 <div class="line">e.data.num = 1;</div>
+<div class="line">print_result(&amp;e); <span class="comment">// 1 yazdırır</span></div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// e ile işlem yapan bir kod parçası, tip bilgisine de sahip!</span></div>
 <div class="line"><span class="comment">// ...</span></div>
@@ -143,6 +160,7 @@ $(function() {
 <div class="line"><span class="comment">// bu sefer ADD tipinde:</span></div>
 <div class="line">e.ty = EXPR_ADD;</div>
 <div class="line">e.data.add = (<span class="keyword">struct </span>expr_add) { .lhs = 1, .rhs = 3 };</div>
+<div class="line">print_result(&amp;e); <span class="comment">// 4 yazdırır</span></div>
 <div class="ttc" id="astructexpr_html_a5abd458c9cad319da0df6d8e9b31e247"><div class="ttname"><a href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">expr::ty</a></div><div class="ttdeci">enum expr::expr_ty ty</div></div>
 <div class="ttc" id="astructexpr_html_a7337b0c0315ac8344886125c15c91064"><div class="ttname"><a href="structexpr.html#a7337b0c0315ac8344886125c15c91064">expr::expr_ty</a></div><div class="ttdeci">expr_ty</div><div class="ttdef"><b>Definition</b> <a href="ast_8h_source.html#l00078">ast.h:78</a></div></div>
 </div><!-- fragment --><p>Artık tip + değer tutan bir değişkenimiz var!</p>
@@ -169,9 +187,9 @@ Daha temiz, üçüncü çözüm:</h2>
 </div><!-- fragment --><p>Kodda işaretlediğim yerlere dikkat çekmek istiyorum:</p>
 <ol type="1">
 <li>Bu aslında normal enum tanımlamakla aynı şey, sadece struct'ın içine yazdık.</li>
-<li>Union tipine isim vermedik! Burada isimsiz bir tanım oldu, sadece bu struct'a özel. Önceki örnekte expr_data demiştik bu tipe.</li>
-<li>Bezner şekilde, add için tanımladığımız struct'ın da tip adı yok. expr struct'una özel bir tip.</li>
-<li>En garip kısım burası olabilir: field'a isim vermedik!</li>
+<li>Union tipine isim vermedik! Burada isimsiz bir tanım oldu. Önceki örnekte expr_data demiştik bu tipe.</li>
+<li>Bezner şekilde, add için tanımladığımız struct'ın da tip adı yok. Her tipe isim verme derdinden bizi kurtarıyor bu tanım.</li>
+<li>En garip kısım burası olabilir: field'a isim vermedik! Bu, C'ye 2011 standardında genel bir özellik.</li>
 </ol>
 <p>İlk enum + union tanımımızda sürekli <code>data</code> field'ını kullanıyorduk. Bu sefer data field'ına isim vermediğimiz için:</p>
 <div class="fragment"><div class="line"><span class="comment">// bu değişken, hem expression&#39;un tipini tutuyor, hem de değerini</span></div>
@@ -201,7 +219,7 @@ C-minus'a dönersek</h2>
 </div><!-- fragment --><p>Bunun grafiğini çizersek:</p>
 <div class="dotgraph">
 <iframe scrolling="no" frameborder="0" src="dot_inline_dotgraph_1.svg" width="94" height="155"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-<p>Ayrıca <code>expr</code> içindeki <code>binary_op</code> ve <code>unary_op</code>'da aynı mantıkla polymorhpic tanımlanıyor:</p>
+<p>Ayrıca <code>expr</code> içindeki <code>binary_op</code> ve <code>unary_op</code> da aynı mantıkla polymorphic tanımlanıyor:</p>
 <div class="fragment"><div class="line"><span class="keyword">struct </span><a class="code hl_struct" href="structexpr.html">expr</a> num1 = { .<a class="code hl_variable" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a> = EXPR_NUM, .num = 1, };</div>
 <div class="line"><span class="keyword">struct </span><a class="code hl_struct" href="structexpr.html">expr</a> num2 = { .<a class="code hl_variable" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a> = EXPR_NUM, .num = 2, };</div>
 <div class="line"><span class="keyword">struct </span><a class="code hl_struct" href="structexpr.html">expr</a> add = {</div>
