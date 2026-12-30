@@ -24,6 +24,13 @@ while (y < x) {
 }
 ```
 
+`inspect` keyword'ü ile de bir statement'in grafiğini çizdirmek ve bytecode
+karşılığını görmek mümkündür. C-minus'ı debug etmek için kullanılabilir.
+
+```c
+inspect if (x > 0) x = 1;
+```
+
 ## İnteraktif C-minus Interpreter
 
 C-minus'u `make -j` ile compile edip `target/cm` konumundaki `cm`

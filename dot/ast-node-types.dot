@@ -1,0 +1,29 @@
+graph ast_node_types {
+    node [shape = "record"];
+    graph [rankdir = "LR"];
+
+    subgraph cluster_0 {
+        label = "statements";
+        style = "filled";
+        color = "lightgrey";
+
+        asgn [label = <{ <b>asgn</b> } | { { <i>string</i> | <i>expr *</i> } | { var_name | value } }>];
+        expr [label = <{ <b>expr</b> } | { { <i>expr *</i> } | { expr } }>];
+        if [label = <{ <b>if</b> } | { { <i>expr *</i> | <i>stmt *</i> | <i>stmt *</i> } | { cond | opt_body | opt_else_body } }>];
+        inspect [label = <{ <b>inspect</b> } | { { <i>stmt *</i> } | { opt_stmt } }>];
+        print [label = <{ <b>print</b> } | { { <i>expr *</i> } | { value } }>];
+        seq [label = <{ <b>seq</b> } | { { <i>stmt *</i> | <i>stmt *</i> } | { left | right } }>];
+        while [label = <{ <b>while</b> } | { { <i>expr *</i> | <i>stmt *</i> } | { cond | opt_body } }>];
+    }
+
+    subgraph cluster_1 {
+        label = "expressions";
+
+        binary_op [label = <{ <b>binary_op</b> } | { { <i>binary_op</i> | <i>expr *</i> | <i>expr *</i> } | { type | rhs | lhs } }>];
+        unary_op [label = <{ <b>unary_op</b> } | { { <i>unary_op</i> | <i>expr *</i> } | { type | value } }>];
+        num [label = <{ <b>num</b> } | { { <i>double</i> } | { num } }>];
+        var [label = <{ <b>var</b> } | { { <i>string</i> } | { var_name } }>];
+    }
+
+    asgn -- binary_op [style = "invis"];
+}

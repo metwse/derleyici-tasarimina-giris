@@ -1,0 +1,48 @@
+graph if_stmt_typed_tree {
+    ranksep = 0.5;
+
+    node [shape = "plaintext"];
+    edge [labeldistance = 2, labelangle = 0, fontsize = 10];
+
+    if_stmt [label = <stmt <b>if</b>>];
+
+    equals_expr [label = <expr <b>binary_op</b>>];
+    equals_op [label = <<i>equals</i>>];
+    equals_num1 [label = <expr <b>var</b> (x)>];
+    equals_num2 [label = <expr <b>num</b> (-1)>];
+
+    seq [label = <stmt <b>seq</b>>];
+    asgn1_stmt [label = <stmt <b>asgn</b>>];
+    asgn1_stmt_var [label = "x"];
+    asgn1_stmt_expr [label = <expr <b>num</b> (2)>];
+    asgn2_stmt [label = <stmt <b>asgn</b>>];
+    asgn2_stmt_var [label = "y"];
+    asgn2_stmt_expr [label = <expr <b>binary_op</b>>];
+    asgn2_stmt_expr_op [label = <<i>add</i>>];
+    asgn2_stmt_expr_num1 [label = <expr <b>var</b> (x)>];
+    asgn2_stmt_expr_num2 [label = <expr <b>num</b> (3)>];
+
+    asgn3_stmt [label = <stmt <b>asgn</b>>];
+    asgn3_stmt_var [label = "x"];
+    asgn3_stmt_expr [label = <expr <b>num</b> (0)>];
+
+    if_stmt -- asgn3_stmt [label = "opt_else_body"];
+    if_stmt -- seq [label = "opt_body"];
+    if_stmt -- equals_expr [label = "cond"];
+
+    equals_expr -- equals_op [label = "binary_op"];
+    equals_expr -- equals_num2 [label = "rhs"];
+    equals_expr -- equals_num1 [label = "lhs"];
+
+    seq -- asgn2_stmt [label = "right"];
+    seq -- asgn1_stmt [label = "left"];
+    asgn1_stmt -- asgn1_stmt_expr [label = "value"];
+    asgn1_stmt -- asgn1_stmt_var [label = "var_name"];
+    asgn2_stmt -- asgn2_stmt_expr [label = "value"];
+    asgn2_stmt -- asgn2_stmt_var [label = "var_name"];
+    asgn2_stmt_expr -- asgn2_stmt_expr_op [label = "binary_op"];
+    asgn2_stmt_expr -- asgn2_stmt_expr_num1 [label = "lhs"];
+    asgn2_stmt_expr -- asgn2_stmt_expr_num2 [label = "rhs"];
+
+    asgn3_stmt -- asgn3_stmt_expr, asgn3_stmt_var;
+}

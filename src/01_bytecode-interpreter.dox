@@ -1,7 +1,7 @@
 /**
 @page 01_page Bytecode Interpreter
 
-Bytecode interpret'leri tartışmadan önce
+Bytecode interpreter'ları tartışmadan önce
 <a href="https://en.wikipedia.org/wiki/Stack_machine">*stack machine*</a>'i
 detaylandırmak istiyorum. Stack machine'ler, bir stack'in en üstündeki (*top*)
 elemanlarla interaksiyona girip işlemleri yapar.
@@ -21,8 +21,7 @@ GNU dc'ye aşağıdaki girdiyi verelim:
 2  # push 2
 +  # pop (2), pop (1), push 1 + 2
 /  # pop (3), pop (6), push 6 / 3
-p  # print 2
-P  # pop (2)
+pP # pop (2), print 2
 ```
 
 Input tape'i `2, 4, +, 1, 2, +, /, p` olan bir stack machine'i çalıştırdık.

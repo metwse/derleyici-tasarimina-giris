@@ -1,0 +1,6 @@
+/**
+@page 03_polymorphism Polymorphism
+
+Bir union ve bir enum'ı, bir sturctta bir araya getirerek *tip + değer* tutan
+bir değişken implement edeceğiz.
+*/

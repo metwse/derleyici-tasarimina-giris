@@ -1,0 +1,43 @@
+/**
+@page 02_page AST
+
+AST olarak basit bir yazılım dilini ifade edeceğiz: @ref cm/README.md
+
+Bu dilin AST'sinde iki çeşit node bulunmakta:
+- statement: assignment, if, inspect, print ve while
+- expression: binary operation (toplama, çıkarma vb.), unary operation
+  (not vb.), sayı ve değişken
+
+Elimizde bulunan statement ve expression tiplerini yazacak olursak:
+
+@dotfile dot/ast-node-types.dot
+
+`*` ile pointer'ları ifade ettik. İsminin başında `opt_` olan field'lar, NULL
+olabilecek pointer'ları gösterirken (mesela if'in içinde else olmak zorunda
+değil) `unary_op` ve `binary_op`, hangi matematiksel operatörün uygulanacağını
+gösteriyor. Birazdan bu kullanımı daha da detaylandıracağız.
+
+Gri tablo statement tiplerini listelerken tablo bölüm expression tiplerini
+listeliyor. Önceki bölümlerde kullandığımız AST'leri, struct ve struct
+field'ları olarak ifade etmeyi biraz daha görselleştirelim. Daha önceden AST
+olarak ifade ettiğimiz kodu,
+
+```c
+if (x == -1) {
+    x = 2;
+    y = x + 3;
+} else {
+    x = 0;
+}
+```
+
+@dotfile dot/if-stmt.dot
+
+bu sefer bu tiplerle ifade edecek olursak:
+
+@dotfile dot/if-stmt-typed.dot
+
+Elimizi C koduyla daha da kirletmeden önce, C'de farklı tiplerden birinde
+değer alabilen bir değişkenin nasıl ifade edildiğine değinelim:
+@ref 03_polymorphism
+*/
