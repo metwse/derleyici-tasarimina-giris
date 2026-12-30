@@ -29,10 +29,10 @@ static const char *instruction_str[] = {
 
 void fprint_disasm(FILE *out, const struct chunk *c)
 {
-	size_t idx = 0;
+	size_t pc = 0;
 
-	while (idx < stack_len(&c->bytes)) {
-		fprintf(out, "%zu", idx);
+	while (pc < stack_len(&c->bytes)) {
+		fprintf(out, "%zu", pc);
 
 		char op_; read_byte(op_);
 		enum opcode op = op_;

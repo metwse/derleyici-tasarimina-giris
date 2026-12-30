@@ -4,36 +4,51 @@
 #include "../include/parser.h"
 #include "common.h"
 
+#include <ctype.h>
 #include <stdio.h>
+#include <string.h>
 
 
 int main(void)
 {
-	char buf[8192];
-
 	struct interpreter i;
 	interpreter_init(&i);
 
-	while (1) {
-		printf(">>> ");
-		if (fgets(buf, sizeof(buf), stdin) == NULL)
-			break;
-		if (buf[0] == '\n')
+	char buf[8192];
+
+	size_t len = 0;
+	printf("C-minus yazılım dili - Metehan Selvi <me@metehanselvi.com>\n"
+	       ">>> ");
+	while (fgets(buf + len, sizeof(buf) - len, stdin) != NULL) {
+		len += strlen(buf + len);
+
+		if (len >= 2 && buf[len - 2] == '\\' && buf[len - 1] == '\n') {
+			buf[len - 2] = '\n';
+			buf[--len] = '\0';
+			printf("... ");
 			continue;
+		}
 
 		const char *source = buf;
+		while (1) {
+			while (isspace((unsigned char) *source))
+				source++;
+			if (*source == '\0')
+				break;
 
-		struct stmt *stmt = parse(&source);
+			struct stmt *stmt = parse(&source);
+			if (stmt == (void *) -1) {
+				report("syntax error near: %s", source);
+				break;
+			}
 
-		if (stmt != (void *) -1) {
 			struct chunk *c = interpreter_chunk_compile(&i, stmt);
-
 			interpreter_execute(&i, c);
-
 			chunk_destroy(c);
-		} else {
-			report("syntax error near: %s", source);
 		}
+
+		len = 0;
+		printf(">>> ");
 	}
 
 	interpreter_destroy(&i);

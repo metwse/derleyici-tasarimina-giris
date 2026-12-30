@@ -17,7 +17,7 @@ struct interpreter; /* ../interpreter.h */
 #define emit_int64_t(v) emit(int64_t, v)
 #define emit_pointer(v) emit(void *, v)
 
-#define read(var, size) { memcpy(&var, stack_at((struct stack *) &c->bytes, idx), size); idx += size; }
+#define read(var, size) { memcpy(&var, stack_at((struct stack *) &c->bytes, pc), size); pc += size; }
 #define read_byte(var) read(var, 1)
 #define read_double(var) read(var, sizeof(double))
 #define read_size_t(var) read(var, sizeof(size_t))

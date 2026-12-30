@@ -28,7 +28,7 @@ void interpreter_destroy(struct interpreter *i)
 
 void interpreter_execute(struct interpreter *i, const struct chunk *c)
 {
-	size_t idx = 0;
+	size_t pc = 0;
 	double a, b;
 
 #define pop(var) memcpy(&var, stack_pop(&i->vm_stack), sizeof(double))
@@ -37,7 +37,7 @@ void interpreter_execute(struct interpreter *i, const struct chunk *c)
 #define binary_op(op) pop(a); pop(b); push(b op a)
 #define unary_op(op) pop(a); push(op a)
 
-	while (idx < stack_len(&c->bytes)) {
+	while (pc < stack_len(&c->bytes)) {
 		char op_; read_byte(op_);
 		enum opcode op = op_;
 
@@ -82,11 +82,11 @@ void interpreter_execute(struct interpreter *i, const struct chunk *c)
 			int64_t offset; read_int64_t(offset);
 
 			if (op == OP_J) {
-				idx += offset;
+				pc += offset;
 			} else {
 				pop(a);
 				if (!a)
-					idx += offset;
+					pc += offset;
 			}
 
 			break;
