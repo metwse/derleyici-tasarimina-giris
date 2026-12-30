@@ -17,7 +17,7 @@ ederek uygulayalım:
 
 @dotfile dot/ast-expr-traversal.dot
 
-Post-order traversal esnasında stackimiz: (tabloyu özet tutabilmek adına
+Post-order traversal esnasında stack'imiz: (tabloyu özet tutabilmek adına
 sayıları tek tek pushlamak yerine toplu gösteriyorum ve sayıları yuvarlıyorum)
 
 | başlangıç | num | `<add>` | num | `<pow>` | `<mult>` | `<div>` | `<add>` |
@@ -51,7 +51,7 @@ if (x == -1) {
 ```
 
 if'i `condition`, `then` ve `else` şeklinde 3 children'a sahip node,
-assignment'i de değişken ismi ve bir expresion'a sahip node olarak
+assignment'i de değişken ismi ve bir expression'a sahip node olarak
 tanımlayabiliriz:
 
 @dotfile dot/if-stmt.dot
@@ -63,7 +63,7 @@ Birden fazla statement'i tek bir node içinde ifade edebilmek için `[seq]`
 kullanabiliriz. `[seq]`, iki adet statement children'ı olan bir node olarak
 tanımlı, *sequence* anlamına geliyor, önce birinci children'ı sonra da ikinci
 children'ı çalıştırır. `[seq]`in kendisi de bir statement olduğundan
-statement'leri sırasıyla çalışması için aşağıdaki şekilde ifade edebiliriz:
+statement'lerin sırasıyla çalışması aşağıdaki şekilde ifade edilebilir:
 
 @dotfile dot/seq.dot
 
@@ -78,13 +78,13 @@ ve değerlerine göre aksiyon alacak yapılar olarak kullanıyoruz.
 
 @dotfile dot/if-stmt-traversal.dot
 
-x'in -1 olduğunu varsayalım. Statement'lerimizin expresion'ları evaluate
+x'in -1 olduğunu varsayalım. Statement'lerimizin expression'ları evaluate
 ederken stack'i aşağıdaki gibi kullanıyor.
 
 @dotfile dot/if-stmt-stacks.dot
 
 Kodu, AST üzerinden çalıştıran interpreter'lara *Tree-walk interpreter*
-deniyor. Sürekli node'lar arası zıplayarak kod çalıstırmak biraz verimsiz. Peki
+deniyor. Sürekli node'lar arası zıplayarak kod çalıştırmak biraz verimsiz. Peki
 bir kere AST'yi traverse edip yapacağımız işlemleri bir array'e kaydetseydik
 nasıl olurdu? @ref 01_page'lar böyle çalışıyor.
 */

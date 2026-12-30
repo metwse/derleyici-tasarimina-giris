@@ -6,7 +6,7 @@ yapıldığını ve hangi süreçlerden geçerek makine koduna dönüştürüld�
 irdeleyeceğiz.
 
 Yazılım dili teorisi aslında oldukça geniş bir alan. Teorinin kendisine
-derinemesine inmek yerine derleyicilerin kullandığı temel prensipleri görerek
+derinlemesine inmek yerine derleyicilerin kullandığı temel prensipleri görerek
 yazılım dillerinin iç yapısı hakkında bir sezi elde etmenizi hedefliyorum.
 
 
@@ -31,7 +31,7 @@ geçen, küçük bir işi yapmak için tasarlanmış diller epey yaygın:
 
 Neredeyse tüm büyük yazılım projeleri bu dillerden en az birkaçına ihtiyaç
 duyuyor. Kendiniz yapmaktansa basit bir format dilini hazır alıp kullanmanız
-daha rahat (ve doğru), ancak isterinizi tam karşılayacak bir format
+daha rahat (ve doğru), ancak isterlerinizi tam karşılayacak bir format
 bulamadığınızda kendiniz de bir gramer tasarlayıp dil üretebilirsiniz. Bu küçük
 dillerin sayısının fazla olmasının nedeni de bu.
 
@@ -47,7 +47,7 @@ düşünüp syntax ile ifade edebiliyorsunuz.
 
 @section mainpage_what_is_compiler_sec Nedir Derleyiciler?
 
-Derleyici aslında içerisinde çok fazla katmanı içeriyor, biraz daha bölerek
+Derleyici keimesi aslında çok fazla katmanı içeriyor, biraz daha bölerek
 ilerleyelim. Derleyici mimarisini üç temel parçaya bölmek mümkündür:
 
 @dotfile dot/parts-of-compilers.dot

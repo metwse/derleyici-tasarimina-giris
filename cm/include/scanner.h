@@ -3,17 +3,17 @@
  * @brief Scanner
  *
  * Metin girdisinden keyword, identifier, sayı ya da punctuation çıkarmayı
- * sağlayan yardımcı fonksiyonlar sağlar.
+ * sağlayan yardımcı fonksiyonları içerir.
  *
  * <a href="https://en.wikipedia.org/wiki/Lexical_analysis#Rule-based_programs">Lexeme</a>,
- * scanner'ın girdi metnini sytax elemanlarına bölmesi sonucu oluşan string
+ * scanner'ın girdi metnini syntax elemanlarına bölmesi sonucu oluşan string
  * gruplarıdır.
  *
  * @dotfile dot/lexical-analysis.dot
  *
  * C-minus'un scanner implementasyonu, girdi üzerinde bir sonraki lexeme'nin
- * uygun kategoride ve metinde olduğunu kontrol ederek girdi üzerinde
- * ilerlemeyi sağlar. Örneğin grafikteki girdi,
+ * uygun kategoride ve metinde olduğunu kontrol ederek girdide ilerler. Örneğin
+ * grafikteki girdi,
  *
  * ```c
  * const char *source = "if (x==-1)"
@@ -27,10 +27,10 @@
  * ...
  * ```
  *
- * şeklindeki fonksion çağrılarıyla analiz edilebilir.
+ * şeklindeki fonksiyon çağrılarıyla analiz edilebilir.
  *
  * Scanner, iki çeşit yardımcı fonksiyon sağlar:
- * - `consume_*`: lexeme'yi kontrol eder, source pointer'ı lexemeden bir
+ * - `consume_*`: lexeme'yi kontrol eder, source pointer'ı lexeme'den bir
  *   sonraki char'a işaret edecek şekilde günceller.
  * - `peek_*`: `consume_*` ile aynı mantıkla çalışır, ama source pointer'ı
  *   lexeme'nin üzerinde bırakır.
@@ -48,7 +48,7 @@
 
 /** @brief Bir sonraki keyword'ü doğrular. */
 bool peek_keyword(const char **source, const char *keyword);
-/** @brief Bir sonraki keywordü doğrular, source'u günceller. */
+/** @brief Bir sonraki keyword'ü doğrular, source'u günceller. */
 bool consume_keyword(const char **source, const char *keyword);
 
 /** @brief Bir sonraki punctuation'u doğrular. */

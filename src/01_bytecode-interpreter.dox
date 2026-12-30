@@ -1,7 +1,7 @@
 /**
 @page 01_page Bytecode Interpreter
 
-Bytecode interpretler'i tartışmadan önce
+Bytecode interpret'leri tartışmadan önce
 <a href="https://en.wikipedia.org/wiki/Stack_machine">*stack machine*</a>'i
 detaylandırmak istiyorum. Stack machine'ler, bir stack'in en üstündeki (*top*)
 elemanlarla interaksiyona girip işlemleri yapar.
@@ -13,18 +13,19 @@ olarak kullanılabilir. Bazı Linux dağıtımlarında yüklü geliyor,
 `apt install dc` diyerek de indirebilirsiniz. Terminalde `dc -` ile başlayıp
 GNU dc'ye aşağıdaki girdiyi verelim:
 
-```py
+```
 2  # push 2
 4  # push 4
 +  # pop (4), pop (2), push 2 + 4
 1  # push 1
 2  # push 2
 +  # pop (2), pop (1), push 1 + 2
-/  # pop (3), pop (6), push 6 / 2
-p  # pop (2), print 2
+/  # pop (3), pop (6), push 6 / 3
+p  # print 2
+P  # pop (2)
 ```
 
-Input tape'i `2, 4, +, 1, 2, +, /, p` olan bir stack machine'ı çalıştırdık.
+Input tape'i `2, 4, +, 1, 2, +, /, p` olan bir stack machine'i çalıştırdık.
 Peki bu neyi ifade ediyordu? `(2 + 4) / (1 + 2)` ifadesini yakından
 inceleyelim:
 
@@ -35,26 +36,26 @@ işlemleri uygulamak yerine, bunları ifade eden işlemleri kaydedelim:
 
 @dotfile dot/basic-expr-traversal.dot
 
-Bytecode interpreter'lar -genel mantık olarak- AST traverse edip yapılan
-işlemleri daha yoğun bir formatta çevirir. Tree node'ları arasında sürekli
+Bytecode interpreter'lar -genel mantık olarak- AST'yi traverse edip yapılan
+işlemleri daha yoğun bir formata çevirir. Tree node'ları arasında sürekli
 pointer'larla sıçramaktansa bitişik bir memory üzerinden execute etmek, çok
 daha verimlidir.
 
 | instruction | |
 |-|-|
-| CONST x | x'i stack'e push eder |
-| ADD | stack'ten iki eleman pop edip toplamlarını stack'e push eder |
-| DIV | stack'ten iki eleman pop edip bölümlerini stack'e push eder |
+| num x | x'i stack'e push eder |
+| add | stack'ten iki eleman pop edip toplamlarını stack'e push eder |
+| div | stack'ten iki eleman pop edip bölümlerini stack'e push eder |
 
 Şimdi bu instruction listesini bir stack machine'e vererek sonucu bulabiliriz:
 
 | | instruction | sonrasındaki stack durumu |
 |-|-|-|
-| 1. | CONST 2 | `2` |
-| 2. | CONST 4 | `2 4` |
-| 3. | ADD | `6` |
-| 4. | CONST 1 | `6 1` |
-| 5. | CONST 2 | `6 1 2` |
-| 6. | ADD | `6 3` |
-| 7. | DIV | `2` |
+| 1. | num 2 | `2` |
+| 2. | num 4 | `2 4` |
+| 3. | add | `6` |
+| 4. | num 1 | `6 1` |
+| 5. | num 2 | `6 1 2` |
+| 6. | add | `6 3` |
+| 7. | div | `2` |
 */

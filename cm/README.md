@@ -1,7 +1,7 @@
 # C-minus Yazılım Dili
 
 C'nin basit bir subseti. C-minus'ta, C'ye ait
-- `if` ve `while` keywordleri,
+- `if` ve `while` keyword'leri,
 - Değişkenler,
 - `+`, `-`, `*`, `/`, `%` (modulus) işlemleri,
 - `!` (not), `-` (negate) operatörleri ve

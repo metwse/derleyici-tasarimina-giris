@@ -15,7 +15,7 @@
 /**
  * @brief Bir statement node'u.
  *
- * Kaba hatlarıya statement'ler, kontrol akışını ve gerçekleşecek olayları
+ * Kaba hatlarıyla statement'ler, kontrol akışını ve gerçekleşecek olayları
  * ifade eder.
  */
 struct stmt {

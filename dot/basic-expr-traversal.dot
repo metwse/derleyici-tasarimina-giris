@@ -2,7 +2,7 @@ digraph basic_expr_tree_traversal {
     ranksep = 0.5;
 
     opcodes [shape = "record", xlabel = "first\ninstruction",
-             label = "{CONST 2|CONST 4|ADD|CONST 1|CONST 2|ADD|DIV}"];
+             label = "{num 2|num 4|add|num 1|num 2|add|div}"];
 
     node [shape = "plaintext"];
     edge [labeldistance = 2, labelangle = 0, fontsize = 10];

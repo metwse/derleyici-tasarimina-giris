@@ -5,7 +5,7 @@
  * @section containers_stack_sec Stack
  *
  * Normalde stack'ler `random access`e izin vermez, stack'teki bir elemana
- * indeksiyle erişilmez. sadece `top` elemana erişim izni (`pop`/`peek`)
+ * indeksiyle erişilmez. Sadece `top` elemana erişim izni (`pop`/`peek`)
  * verilir, hatta toplam eleman sayısını dönen bir fonksiyon bile
  * verilmeyebilir.
  *
@@ -18,7 +18,7 @@
  *
  * @section containers_map_sec Map
  *
- * @ref map, FNV hash fonksiyonunu ve open addressing yönetmini kullanır.
+ * @ref map, FNV hash fonksiyonunu ve open addressing yöntemini kullanır.
  * `Key-value` ikilisi şeklinde verileri tutar, farklı uzunlukta `key`lere izin
  * verirken sabit uzunlukta `value` tutabilir.
  */
@@ -51,7 +51,7 @@ struct stack {
  */
 void stack_init(struct stack *stack, size_t item_size);
 
-/** @brief stack tarafından ayrılmış balleği temizler. */
+/** @brief stack tarafından ayrılmış belleği temizler. */
 void stack_destroy(struct stack *stack);
 
 /** @brief En üstteki elemanı (`top`) stack'ten silip döner. */
