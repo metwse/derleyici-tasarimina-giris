@@ -21,7 +21,7 @@ GNU dc'ye aşağıdaki girdiyi verelim:
 2  # push 2
 +  # pop (2), pop (1), push 1 + 2
 /  # pop (3), pop (6), push 6 / 3
-pP # pop (2), print 2
+n  # pop (2), print 2
 ```
 
 Input tape'i `2, 4, +, 1, 2, +, /, p` olan bir stack machine'i çalıştırdık.

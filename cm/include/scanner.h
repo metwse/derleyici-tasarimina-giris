@@ -16,7 +16,7 @@
  * grafikteki girdi,
  *
  * ```c
- * const char *source = "if (x==-1)"
+ * const char *source = "if (x==-1)";
  *
  *                           döndüğü değer, yeni source değeri
  * consume_keyword(&source, "if"); // true, " (x==-1)"

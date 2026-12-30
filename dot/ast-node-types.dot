@@ -19,7 +19,7 @@ graph ast_node_types {
     subgraph cluster_1 {
         label = "expressions";
 
-        binary_op [label = <{ <b>binary_op</b> } | { { <i>binary_op</i> | <i>expr *</i> | <i>expr *</i> } | { type | rhs | lhs } }>];
+        binary_op [label = <{ <b>binary_op</b> } | { { <i>binary_op</i> | <i>expr *</i> | <i>expr *</i> } | { type | lhs | rhs } }>];
         unary_op [label = <{ <b>unary_op</b> } | { { <i>unary_op</i> | <i>expr *</i> } | { type | value } }>];
         num [label = <{ <b>num</b> } | { { <i>double</i> } | { num } }>];
         var [label = <{ <b>var</b> } | { { <i>string</i> } | { var_name } }>];

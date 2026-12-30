@@ -1,6 +1,199 @@
 /**
 @page 03_polymorphism Polymorphism
 
-Bir union ve bir enum'ı, bir sturctta bir araya getirerek *tip + değer* tutan
+Bir union ve bir enum'ı, bir structta bir araya getirerek *tip + değer* tutan
 bir değişken implement edeceğiz.
+
+<b>Problem:</b> Bir AST node'u bazen sayı, bazen toplam, bazen de negatif alma
+olabiliyor. Mesela lhs'nin tipi `struct expr *` ama bu pointer neyi gösteriyor?
+C'de birkaç tipten biri olabilen değer için yapıyı kendimiz kurmamız gerekiyor.
+
+İlk yaklaşım:
+---
+
+Bu probleme basit bir çözüm, olası field'ları içeren bir struct tanımlamak
+olabilir:
+
+```c
+struct expr {
+    double num;
+    struct expr *lhs, *rhs;  // add
+    struct expr *value;  // neg
+};
+```
+
+Bunun iki sorunu var: Her node bütün tipler'e aynı anda yetecek alan kaplıyor
+ve hâlâ expr'ın tipini bilmiyoruz.
+
+İkinci çözüm:
+---
+
+Bir başka alternatif de `union` kullanmak:
+
+```c
+struct expr_add {
+    double lhs, rhs;  // add
+};
+
+union expr_data {
+    double num;
+    struct epxr_add expr;
+    dobule neg_value;
+};
+```
+
+<a href="https://www.w3schools.com/c/c_unions.php">Union</a>, birden farklı
+tiplerin birinde değer alabilen tiptir:
+
+```c
+union expr_data e;
+
+// e, 1 tutuyor
+e.num = 1;
+
+// e artık bir toplama işlemini tutuyor, 1'in üzerine yazdı
+e.expr = (struct expr_add) { .lhs = 1, .rhs = 3 };
+
+// e bu sefer de negatifini alma işlemini tutuyor, toplama işleminin üzerine
+// yazdı
+e.neg_value = 3;
+```
+
+Union'u bir enum'la birleştirdiğimizde, gerçek gücü öne çıkıyor:
+
+```c
+struct expr_add {
+    double lhs, rhs;  // add
+};
+
+union expr_data {
+    double num;
+    struct epxr_add expr;
+    dobule neg_value;
+};
+
+enum expr_ty {
+    EXPR_NUM,
+    EXPR_ADD,
+    EXPR_NEG,
+};
+
+struct expr {
+    enum expr_ty ty;
+    union expr_data data;
+}
+
+// bu değişken, hem expression'un tipini tutuyor, hem de değerini
+struct expr e;
+
+// NUM tipinde:
+e.ty = EXPR_NUM;
+e.data.num = 1;
+
+// e ile işlem yapan bir kod parçası, tip bilgisine de sahip!
+// ...
+
+// bu sefer ADD tipinde:
+e.ty = EXPR_ADD;
+e.data.add = (struct expr_add) { .lhs = 1, .rhs = 3 };
+```
+
+Artık tip + değer tutan bir değişkenimiz var!
+
+Daha temiz, üçüncü çözüm:
+---
+
+Son olarak kodun daha temiz durması için union ve enum tanımını struct içinde
+yapalım:
+
+```
+struct expr {
+    enum expr_ty {  // (1)
+        EXPR_NUM,
+        EXPR_ADD,
+        EXPR_NEG,
+    } ty;
+
+    union {  // (2)
+        double num;
+
+        struct {  // (3)
+            struct expr *lhs, *rhs;
+        } add;
+
+        double neg;
+    };  // (4)
+};
+```
+
+Kodda işaretlediğim yerlere dikkat çekmek istiyorum:
+
+1. Bu aslında normal enum tanımlamakla aynı şey, sadece struct'ın içine yazdık.
+2. Union tipine isim vermedik! Burada isimsiz bir tanım oldu, sadece bu
+   struct'a özel. Önceki örnekte expr_data demiştik bu tipe.
+3. Bezner şekilde, add için tanımladığımız struct'ın da tip adı yok. expr
+   struct'una özel bir tip.
+4. En garip kısım burası olabilir: field'a isim vermedik!
+
+İlk enum + union tanımımızda sürekli `data` field'ını kullanıyorduk. Bu sefer
+data field'ına isim vermediğimiz için:
+
+```
+// bu değişken, hem expression'un tipini tutuyor, hem de değerini
+struct expr e;
+
+// direkt e.num kullarak erişebiliyoruz! isim vermediğimiz union field'ı,
+// önceki tanımla aynı çalışıyor, ancak .data yazmamıza gerek yok!
+e.ty = EXPR_NUM;
+e.num = 1;
+
+e.ty = EXPR_ADD;
+e.add.lhs = ...;
+e.add.rhs = ...;
+```
+
+C-minus'a dönersek
+---
+
+Bu mantıkla `stmt` ve `expr` tipleri tanımlanıyor: <a href="ast_8h_source.html">ast.h</a>
+
+```
+struct expr num = {
+    .ty = EXPR_NUM,
+    .num = 1,
+};
+struct stmt print = {
+    .ty = STMT_PRINT,
+    .print.value = &num,
+};
+```
+
+Bunun grafiğini çizersek:
+
+@dot
+graph G{ranksep=0.5;node[shape=plaintext];1[label="[print]"];1--2;2[label="1"];}
+@enddot
+
+Ayrıca `expr` içindeki `binary_op` ve `unary_op`'da aynı mantıkla polymorhpic
+tanımlanıyor:
+
+```
+struct expr num1 = { .ty = EXPR_NUM, .num = 1, };
+struct expr num2 = { .ty = EXPR_NUM, .num = 2, };
+struct expr add = {
+    .ty = EXPR_BINARY_OP,
+    .binary_op = {
+        .ty = EXPR_BINARY_OP_ADD,
+        .lhs = &num1,
+        .rhs = &num2;
+    }
+};
+struct stmt print = {
+    .ty = STMT_PRINT,
+    .print.value = &add,
+};
+```
+@dot
+graph G{ranksep=0.5;node[shape=plaintext];1[label="[print]"];1--2;2[label="<add>"];2--3;3[label="1"];2--4;4[label="2"];}
+@enddot
 */

@@ -52,7 +52,7 @@ void interpreter_execute(struct interpreter *i, const struct chunk *c)
 			if (inspect_chunk != NULL) {
 				fprintf(stderr, "Abstract syntax tree:\n");
 				fprint_ast(stderr, inspect_chunk->stmt);
-				fprintf(stderr, "\nDisassemly:\n");
+				fprintf(stderr, "\nDisassembly:\n");
 				fprint_disasm(stderr, inspect_chunk);
 			} else {
 				fprintf(stderr, "(nothing to inspect)\n");

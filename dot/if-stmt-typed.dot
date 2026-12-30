@@ -44,5 +44,6 @@ graph if_stmt_typed_tree {
     asgn2_stmt_expr -- asgn2_stmt_expr_num1 [label = "lhs"];
     asgn2_stmt_expr -- asgn2_stmt_expr_num2 [label = "rhs"];
 
-    asgn3_stmt -- asgn3_stmt_expr, asgn3_stmt_var;
+    asgn3_stmt -- asgn3_stmt_expr [label = "value"];
+    asgn3_stmt -- asgn3_stmt_var [label = "var_name"];
 }

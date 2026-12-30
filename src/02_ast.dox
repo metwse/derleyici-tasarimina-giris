@@ -4,7 +4,7 @@
 AST olarak basit bir yazılım dilini ifade edeceğiz: @ref cm/README.md
 
 Bu dilin AST'sinde iki çeşit node bulunmakta:
-- statement: assignment, if, inspect, print ve while
+- statement: assignment, expr, if, inspect, print, seq ve while
 - expression: binary operation (toplama, çıkarma vb.), unary operation
   (not vb.), sayı ve değişken
 
@@ -15,9 +15,11 @@ Elimizde bulunan statement ve expression tiplerini yazacak olursak:
 `*` ile pointer'ları ifade ettik. İsminin başında `opt_` olan field'lar, NULL
 olabilecek pointer'ları gösterirken (mesela if'in içinde else olmak zorunda
 değil) `unary_op` ve `binary_op`, hangi matematiksel operatörün uygulanacağını
-gösteriyor. Birazdan bu kullanımı daha da detaylandıracağız.
+gösteriyor. Expression'un kendi başına bir node tipi olmasının yanı sıra,
+expression statement'ın varlığı ilk bakışta biraz çelişkili gözükebilir.
+Bunun niçin gerektiğini ileride detaylandıracağız.
 
-Gri tablo statement tiplerini listelerken tablo bölüm expression tiplerini
+Gri tablo statement tiplerini listelerken diğer tablo expression tiplerini
 listeliyor. Önceki bölümlerde kullandığımız AST'leri, struct ve struct
 field'ları olarak ifade etmeyi biraz daha görselleştirelim. Daha önceden AST
 olarak ifade ettiğimiz kodu,
