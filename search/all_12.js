@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['öğrenelim_0',['Peki Neden Bunları Öğrenelim?',['../index.html#mainpage_why_learn_this_sec',1,'']]]
+  ['çözüm_3a_0',['çözüm:',['../03_polymorphism.html#autotoc_md1',1,'İkinci çözüm:'],['../03_polymorphism.html#autotoc_md2',1,'Daha temiz, üçüncü çözüm:']]]
 ];

@@ -133,7 +133,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>consume_ident</b> (co
 <div class="dotgraph">
 <iframe scrolling="no" frameborder="0" src="dot_lexical-analysis.svg" width="1211" height="178"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <p>C-minus'un scanner implementasyonu, girdi üzerinde bir sonraki lexeme'nin uygun kategoride ve metinde olduğunu kontrol ederek girdide ilerler. Örneğin grafikteki girdi,</p>
-<div class="fragment"><div class="line"><span class="keyword">const</span> <span class="keywordtype">char</span> *source = <span class="stringliteral">&quot;if (x==-1)&quot;</span></div>
+<div class="fragment"><div class="line"><span class="keyword">const</span> <span class="keywordtype">char</span> *source = <span class="stringliteral">&quot;if (x==-1)&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">                          döndüğü değer, yeni source değeri</div>
 <div class="line"><a class="code hl_function" href="scanner_8h.html#adf9b09849152542ad806e69fd2826ce5">consume_keyword</a>(&amp;source, <span class="stringliteral">&quot;if&quot;</span>); <span class="comment">// true, &quot; (x==-1)&quot;</span></div>

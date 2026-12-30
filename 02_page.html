@@ -74,14 +74,14 @@ $(function() {
 <div class="contents">
 <div class="textblock"><p>AST olarak basit bir yazılım dilini ifade edeceğiz: <a class="el" href="md_cm_2README.html">C-minus Yazılım Dili</a></p>
 <p>Bu dilin AST'sinde iki çeşit node bulunmakta:</p><ul>
-<li>statement: assignment, if, inspect, print ve while</li>
+<li>statement: assignment, expr, if, inspect, print, seq ve while</li>
 <li>expression: binary operation (toplama, çıkarma vb.), unary operation (not vb.), sayı ve değişken</li>
 </ul>
 <p>Elimizde bulunan statement ve expression tiplerini yazacak olursak:</p>
 <div class="dotgraph">
 <iframe scrolling="no" frameborder="0" src="dot_ast-node-types.svg" width="528" height="899"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-<p><code>*</code> ile pointer'ları ifade ettik. İsminin başında <code>opt_</code> olan field'lar, NULL olabilecek pointer'ları gösterirken (mesela if'in içinde else olmak zorunda değil) <code>unary_op</code> ve <code>binary_op</code>, hangi matematiksel operatörün uygulanacağını gösteriyor. Birazdan bu kullanımı daha da detaylandıracağız.</p>
-<p>Gri tablo statement tiplerini listelerken tablo bölüm expression tiplerini listeliyor. Önceki bölümlerde kullandığımız AST'leri, struct ve struct field'ları olarak ifade etmeyi biraz daha görselleştirelim. Daha önceden AST olarak ifade ettiğimiz kodu,</p>
+<p><code>*</code> ile pointer'ları ifade ettik. İsminin başında <code>opt_</code> olan field'lar, NULL olabilecek pointer'ları gösterirken (mesela if'in içinde else olmak zorunda değil) <code>unary_op</code> ve <code>binary_op</code>, hangi matematiksel operatörün uygulanacağını gösteriyor. Expression'un kendi başına bir node tipi olmasının yanı sıra, expression statement'ın varlığı ilk bakışta biraz çelişkili gözükebilir. Bunun niçin gerektiğini ileride detaylandıracağız.</p>
+<p>Gri tablo statement tiplerini listelerken diğer tablo expression tiplerini listeliyor. Önceki bölümlerde kullandığımız AST'leri, struct ve struct field'ları olarak ifade etmeyi biraz daha görselleştirelim. Daha önceden AST olarak ifade ettiğimiz kodu,</p>
 <div class="fragment"><div class="line"><span class="keywordflow">if</span> (x == -1) {</div>
 <div class="line">    x = 2;</div>
 <div class="line">    y = x + 3;</div>

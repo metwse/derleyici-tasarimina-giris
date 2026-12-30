@@ -205,6 +205,7 @@
 <g id="edge17" class="edge">
 <title>asgn3_stmt&#45;&#45;asgn3_stmt_var</title>
 <path fill="none" stroke="black" d="M580.25,-254.5C580.25,-240.15 580.25,-219.57 580.25,-205.22"/>
+<text xml:space="preserve" text-anchor="middle" x="605.38" y="-226.75" font-family="Times,serif" font-size="10.00">var_name</text>
 </g>
 <!-- asgn3_stmt_expr -->
 <g id="node18" class="node">
@@ -216,7 +217,8 @@
 <!-- asgn3_stmt&#45;&#45;asgn3_stmt_expr -->
 <g id="edge16" class="edge">
 <title>asgn3_stmt&#45;&#45;asgn3_stmt_expr</title>
-<path fill="none" stroke="black" d="M600.69,-254.5C618.21,-240.15 643.33,-219.57 660.84,-205.22"/>
+<path fill="none" stroke="black" d="M608.81,-254.38C617.27,-248.96 626.37,-242.68 634.25,-236.25 645.79,-226.84 657.54,-214.9 666.4,-205.32"/>
+<text xml:space="preserve" text-anchor="middle" x="661.87" y="-226.75" font-family="Times,serif" font-size="10.00">value</text>
 </g>
 </g>
 </svg>
