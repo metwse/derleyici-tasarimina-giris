@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['olarak_20nasıl_20i̇fade_20ederiz_0',['Algoritmaları Tree Olarak Nasıl İfade Ederiz?',['../00_page.html',1,'']]]
+  ['minus_20yazılım_20dili_0',['C-minus Yazılım Dili',['../md_cm_2README.html',1,'']]]
 ];

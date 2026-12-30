@@ -1,0 +1,119 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Derleyici Tasarımına Giriş: C-minus Yazılım Dili</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Derleyici Tasarımına Giriş
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Oluşturan Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Ara');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Yüklüyor...</div>
+<div class="SRStatus" id="Searching">Arıyor...</div>
+<div class="SRStatus" id="NoMatches">Eşleşme Yok</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">C-minus Yazılım Dili</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md0"></a> C'nin basit bir subseti. C-minus'ta, C'ye ait</p><ul>
+<li><code>if</code> ve <code>while</code> keyword'leri,</li>
+<li>Değişkenler,</li>
+<li><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> (modulus) işlemleri,</li>
+<li><code>!</code> (not), <code>-</code> (negate) operatörleri ve</li>
+<li><code>&gt;=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>==</code>, <code>!=</code> karşılaştırma işlemleri bulunmakta.</li>
+</ul>
+<p>Değişkenlerin hepsi <code>double</code> olarak, otomatik tanımlanıyor. Tanımlanmamış bir değişkenin değeri 0'dır, bir yerde atama yaptığınız anda değişken tanımlanır. Ekrana değer yazdırmak içinse özel <code>print</code> keyword'ü bulunur.</p>
+<div class="fragment"><div class="line">x = 123;</div>
+<div class="line">y = 1 + 2 / -3;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">if</span> (x &gt;= y) {</div>
+<div class="line">    print y * 2;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">while</span> (y &lt; x) {</div>
+<div class="line">    y = y + 1;</div>
+<div class="line">}</div>
+</div><!-- fragment --><p><code>inspect</code> keyword'ü ile de bir statement'in grafiğini çizdirmek ve bytecode karşılığını görmek mümkündür. C-minus'ı debug etmek için kullanılabilir.</p>
+<div class="fragment"><div class="line">inspect <span class="keywordflow">if</span> (x &gt; 0) x = 1;</div>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md1"></a>
+İnteraktif C-minus Interpreter</h1>
+<p>C-minus'u <code>make -j</code> ile compile edip <code>target/cm</code> konumundaki <code>cm</code> interpreter'ını çalıştırabilirsiniz:</p>
+<div class="fragment"><div class="line">metw@metw:~/derleyici-tasarimina-giris/cm$ ./target/cm</div>
+<div class="line">C-minus yazılım dili - Metehan Selvi &lt;me@metehanselvi.com&gt;</div>
+<div class="line">&gt;&gt;&gt; x = 5;</div>
+<div class="line">&gt;&gt;&gt; <span class="keywordflow">while</span> (x &gt; 0) { \</div>
+<div class="line">...     x = x - 1; \</div>
+<div class="line">...     print x; \</div>
+<div class="line">... }</div>
+<div class="line">4</div>
+<div class="line">3</div>
+<div class="line">2</div>
+<div class="line">1</div>
+<div class="line">0</div>
+<div class="line">&gt;&gt;&gt;</div>
+</div><!-- fragment --><p>C-minus'u <code>cm</code> üzerinden çalıştırdığınızda, birden fazla satırdan oluşan bir statement için satır sonuna <code>\</code> eklemeniz gerekmektedir. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Oluşturan&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

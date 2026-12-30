@@ -6,7 +6,7 @@ var indexSectionsWithContent =
   3: "cefimps",
   4: "bikstv",
   5: "eos",
-  6: "abdeginot"
+  6: "abcdegimnopty"
 };
 
 var indexSectionNames =

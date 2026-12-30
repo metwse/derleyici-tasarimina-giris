@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Derleyici Tasarımına Giriş: AST</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Derleyici Tasarımına Giriş
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Oluşturan Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Ara');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Yüklüyor...</div>
+<div class="SRStatus" id="Searching">Arıyor...</div>
+<div class="SRStatus" id="NoMatches">Eşleşme Yok</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">AST</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>AST olarak basit bir yazılım dilini ifade edeceğiz: <a class="el" href="md_cm_2README.html">C-minus Yazılım Dili</a></p>
+<p>Bu dilin AST'sinde iki çeşit node bulunmakta:</p><ul>
+<li>statement: assignment, if, inspect, print ve while</li>
+<li>expression: binary operation (toplama, çıkarma vb.), unary operation (not vb.), sayı ve değişken</li>
+</ul>
+<p>Elimizde bulunan statement ve expression tiplerini yazacak olursak:</p>
+<div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_ast-node-types.svg" width="528" height="899"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p><code>*</code> ile pointer'ları ifade ettik. İsminin başında <code>opt_</code> olan field'lar, NULL olabilecek pointer'ları gösterirken (mesela if'in içinde else olmak zorunda değil) <code>unary_op</code> ve <code>binary_op</code>, hangi matematiksel operatörün uygulanacağını gösteriyor. Birazdan bu kullanımı daha da detaylandıracağız.</p>
+<p>Gri tablo statement tiplerini listelerken tablo bölüm expression tiplerini listeliyor. Önceki bölümlerde kullandığımız AST'leri, struct ve struct field'ları olarak ifade etmeyi biraz daha görselleştirelim. Daha önceden AST olarak ifade ettiğimiz kodu,</p>
+<div class="fragment"><div class="line"><span class="keywordflow">if</span> (x == -1) {</div>
+<div class="line">    x = 2;</div>
+<div class="line">    y = x + 3;</div>
+<div class="line">} <span class="keywordflow">else</span> {</div>
+<div class="line">    x = 0;</div>
+<div class="line">}</div>
+</div><!-- fragment --><div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_if-stmt.svg" width="579" height="443"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p>bu sefer bu tiplerle ifade edecek olursak:</p>
+<div class="dotgraph">
+<iframe scrolling="no" frameborder="0" src="dot_if-stmt-typed.svg" width="1048" height="511"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<p>Elimizi C koduyla daha da kirletmeden önce, C'de farklı tiplerden birinde değer alabilen bir değişkenin nasıl ifade edildiğine değinelim: <a class="el" href="03_polymorphism.html">Polymorphism</a> </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Oluşturan&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

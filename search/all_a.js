@@ -12,5 +12,7 @@ var searchData=
   ['map_5finsert2_9',['map_insert2',['../containers_8h.html#a297eb0f9400291169c15f0be21107c70',1,'containers.h']]],
   ['map_5fit_10',['map_it',['../structmap__it.html',1,'']]],
   ['map_5fiter_11',['map_iter',['../containers_8h.html#a2e250829ff7dda4aa89ce44c07c21274',1,'containers.h']]],
-  ['map_5fiter_5fnext_12',['map_iter_next',['../containers_8h.html#aaf4a6fd0ac5a07653fe1e8b4a602b30c',1,'containers.h']]]
+  ['map_5fiter_5fnext_12',['map_iter_next',['../containers_8h.html#aaf4a6fd0ac5a07653fe1e8b4a602b30c',1,'containers.h']]],
+  ['minus_20interpreter_13',['İnteraktif C-minus Interpreter',['../md_cm_2README.html#autotoc_md1',1,'']]],
+  ['minus_20yazılım_20dili_14',['C-minus Yazılım Dili',['../md_cm_2README.html',1,'']]]
 ];
