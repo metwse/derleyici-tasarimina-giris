@@ -22,7 +22,7 @@ struct expr {
 };
 ```
 
-Bunun iki sorunu var: Her node bütün tipler'e aynı anda yetecek alan kaplıyor
+Bunun iki sorunu var: Her node bütün tiplere aynı anda yetecek alan kaplıyor
 ve hâlâ expr'ın tipini bilmiyoruz.
 
 İkinci çözüm:
@@ -37,13 +37,13 @@ struct expr_add {
 
 union expr_data {
     double num;
-    struct epxr_add expr;
-    dobule neg_value;
+    struct epxr_add add;
+    dobule neg;
 };
 ```
 
-<a href="https://www.w3schools.com/c/c_unions.php">Union</a>, birden farklı
-tiplerin birinde değer alabilen tiptir:
+<a href="https://www.w3schools.com/c/c_unions.php">Union</a>, birden fazla
+tiplerden birinde değer alabilen tiptir:
 
 ```c
 union expr_data e;
@@ -52,35 +52,51 @@ union expr_data e;
 e.num = 1;
 
 // e artık bir toplama işlemini tutuyor, 1'in üzerine yazdı
-e.expr = (struct expr_add) { .lhs = 1, .rhs = 3 };
+e.add = (struct expr_add) { .lhs = 1, .rhs = 3 };
 
 // e bu sefer de negatifini alma işlemini tutuyor, toplama işleminin üzerine
 // yazdı
-e.neg_value = 3;
+e.neg = 3;
 ```
 
 Union'u bir enum'la birleştirdiğimizde, gerçek gücü öne çıkıyor:
 
 ```c
 struct expr_add {
-    double lhs, rhs;  // add
+    double lhs, rhs;
 };
 
-union expr_data {
-    double num;
-    struct epxr_add expr;
-    dobule neg_value;
-};
-
-enum expr_ty {
+enum expr_ty { // tip
     EXPR_NUM,
     EXPR_ADD,
     EXPR_NEG,
 };
 
+union expr_data { // değer
+    double num;
+    struct epxr_add add;
+    dobule neg;
+};
+
 struct expr {
     enum expr_ty ty;
     union expr_data data;
+}
+
+// expression sonucunu yazdıracak örnek bir fonksiyon
+void print_result(struct expr *e)
+{
+    struct (e->ty) {
+    case EXPR_NUM:
+        printf("%lf\n", e->data.num);
+        break;
+    case EXPR_ADD:
+        printf("%lf\n", e->data.add.lhs + e->data.add.rhs);
+        break;
+    case EXPR_NEG:
+        printf("%lf\n", e->data.neg);
+        break;
+    }
 }
 
 // bu değişken, hem expression'un tipini tutuyor, hem de değerini
@@ -89,6 +105,7 @@ struct expr e;
 // NUM tipinde:
 e.ty = EXPR_NUM;
 e.data.num = 1;
+print_result(&e); // 1 yazdırır
 
 // e ile işlem yapan bir kod parçası, tip bilgisine de sahip!
 // ...
@@ -96,6 +113,7 @@ e.data.num = 1;
 // bu sefer ADD tipinde:
 e.ty = EXPR_ADD;
 e.data.add = (struct expr_add) { .lhs = 1, .rhs = 3 };
+print_result(&e); // 4 yazdırır
 ```
 
 Artık tip + değer tutan bir değişkenimiz var!
@@ -106,7 +124,7 @@ Daha temiz, üçüncü çözüm:
 Son olarak kodun daha temiz durması için union ve enum tanımını struct içinde
 yapalım:
 
-```
+```c
 struct expr {
     enum expr_ty {  // (1)
         EXPR_NUM,
@@ -129,16 +147,17 @@ struct expr {
 Kodda işaretlediğim yerlere dikkat çekmek istiyorum:
 
 1. Bu aslında normal enum tanımlamakla aynı şey, sadece struct'ın içine yazdık.
-2. Union tipine isim vermedik! Burada isimsiz bir tanım oldu, sadece bu
-   struct'a özel. Önceki örnekte expr_data demiştik bu tipe.
-3. Bezner şekilde, add için tanımladığımız struct'ın da tip adı yok. expr
-   struct'una özel bir tip.
-4. En garip kısım burası olabilir: field'a isim vermedik!
+2. Union tipine isim vermedik! Burada isimsiz bir tanım oldu. Önceki örnekte
+   expr_data demiştik bu tipe.
+3. Bezner şekilde, add için tanımladığımız struct'ın da tip adı yok. Her tipe
+   isim verme derdinden bizi kurtarıyor bu tanım.
+4. En garip kısım burası olabilir: field'a isim vermedik! Bu, C'ye 2011
+   standardında genel bir özellik.
 
 İlk enum + union tanımımızda sürekli `data` field'ını kullanıyorduk. Bu sefer
 data field'ına isim vermediğimiz için:
 
-```
+```c
 // bu değişken, hem expression'un tipini tutuyor, hem de değerini
 struct expr e;
 
@@ -155,9 +174,10 @@ e.add.rhs = ...;
 C-minus'a dönersek
 ---
 
-Bu mantıkla `stmt` ve `expr` tipleri tanımlanıyor: <a href="ast_8h_source.html">ast.h</a>
+Bu mantıkla `stmt` ve `expr` tipleri tanımlanıyor:
+<a href="ast_8h_source.html">ast.h</a>
 
-```
+```c
 struct expr num = {
     .ty = EXPR_NUM,
     .num = 1,
@@ -174,10 +194,10 @@ Bunun grafiğini çizersek:
 graph G{ranksep=0.5;node[shape=plaintext];1[label="[print]"];1--2;2[label="1"];}
 @enddot
 
-Ayrıca `expr` içindeki `binary_op` ve `unary_op`'da aynı mantıkla polymorhpic
+Ayrıca `expr` içindeki `binary_op` ve `unary_op` da aynı mantıkla polymorphic
 tanımlanıyor:
 
-```
+```c
 struct expr num1 = { .ty = EXPR_NUM, .num = 1, };
 struct expr num2 = { .ty = EXPR_NUM, .num = 2, };
 struct expr add = {

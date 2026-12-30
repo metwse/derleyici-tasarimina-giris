@@ -15,7 +15,7 @@ digraph stack_machine {
            pos = "2,-1!", xlabel = "top"];
     stack_text [shape = "plaintext", label = "stack", pos = "1.8,-1.9!"]
 
-    input_tape [shape = "record", label = <{} | { ... } | {<i><font color="green">ADD</font></i>} | { ... } | {}>,
+    input_tape [shape = "record", label = <{} | { ... } | {<i><font color="green">add</font></i>} | { ... } | {}>,
                 pos = "-1,-1.5!"];
     input_tape_text [shape = "plaintext", label = "input tape",
                      pos = "-1.9,-1.1!"];

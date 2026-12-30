@@ -56,7 +56,7 @@ Front end: Bu aşamada dilin syntax'ından anlamı çıkarılır. Birden fazla d
 destekleyen derleyicilerde desteklenen diller "intermediate representation"a
 indirgenerek bir sonraki aşamaya iletilir.
 
-Middle end: Optimizasyonları yapar, intermediate representation'u daha da
+Middle end: Optimizasyonları yapar, intermediate representation'ı daha da
 sadeleştirir.
 
 Back end: İşlemciye özel kodu üretir. İşlemcilerin yanı sıra sanal makine kodu
