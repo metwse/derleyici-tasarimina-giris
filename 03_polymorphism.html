@@ -72,7 +72,7 @@ $(function() {
   <div class="headertitle"><div class="title">Polymorphism</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Bir union ve bir enum'ı, bir structta bir araya getirerek <em>tip + değer</em> tutan bir değişken implement edeceğiz.</p>
+<div class="textblock"><p>Bir union ve bir enum'ı, bir struct'ta bir araya getirerek <em>tip + değer</em> tutan bir değişken implement edeceğiz.</p>
 <p><b>Problem:</b> Bir AST node'u bazen sayı, bazen toplam, bazen de negatif alma olabiliyor. Mesela lhs'nin tipi <code>struct expr *</code> ama bu pointer neyi gösteriyor? C'de birkaç tipten biri olabilen değer için yapıyı kendimiz kurmamız gerekiyor.</p>
 <h2><a class="anchor" id="autotoc_md0"></a>
 İlk yaklaşım:</h2>
@@ -93,10 +93,10 @@ $(function() {
 <div class="line"> </div>
 <div class="line"><span class="keyword">union </span>expr_data {</div>
 <div class="line">    <span class="keywordtype">double</span> num;</div>
-<div class="line">    <span class="keyword">struct </span>epxr_add add;</div>
-<div class="line">    dobule neg;</div>
+<div class="line">    <span class="keyword">struct </span>expr_add add;</div>
+<div class="line">    <span class="keywordtype">double</span> neg;</div>
 <div class="line">};</div>
-</div><!-- fragment --><p><a href="https://www.w3schools.com/c/c_unions.php">Union</a>, birden fazla tiplerden birinde değer alabilen tiptir:</p>
+</div><!-- fragment --><p><a href="https://www.w3schools.com/c/c_unions.php">Union</a>, birden fazla tipten birinde değer alabilen tiptir:</p>
 <div class="fragment"><div class="line"><span class="keyword">union </span>expr_data e;</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// e, 1 tutuyor</span></div>
@@ -121,27 +121,27 @@ $(function() {
 <div class="line"> </div>
 <div class="line"><span class="keyword">union </span>expr_data { <span class="comment">// değer</span></div>
 <div class="line">    <span class="keywordtype">double</span> num;</div>
-<div class="line">    <span class="keyword">struct </span>epxr_add add;</div>
-<div class="line">    dobule neg;</div>
+<div class="line">    <span class="keyword">struct </span>expr_add add;</div>
+<div class="line">    <span class="keywordtype">double</span> neg;</div>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">struct </span><a class="code hl_struct" href="structexpr.html">expr</a> {</div>
 <div class="line">    <span class="keyword">enum</span> <a class="code hl_enumeration" href="structexpr.html#a7337b0c0315ac8344886125c15c91064">expr_ty</a> <a class="code hl_variable" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a>;</div>
 <div class="line">    <span class="keyword">union </span>expr_data data;</div>
-<div class="line">}</div>
+<div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// expression sonucunu yazdıracak örnek bir fonksiyon</span></div>
 <div class="line"><span class="keywordtype">void</span> print_result(<span class="keyword">struct</span> <a class="code hl_struct" href="structexpr.html">expr</a> *e)</div>
 <div class="line">{</div>
-<div class="line">    <span class="keyword">struct</span> (e-&gt;<a class="code hl_variable" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a>) {</div>
+<div class="line">    <span class="keywordflow">switch</span> (e-&gt;<a class="code hl_variable" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a>) {</div>
 <div class="line">    <span class="keywordflow">case</span> EXPR_NUM:</div>
-<div class="line">        printf(<span class="stringliteral">&quot;%lf\n&quot;</span>, e-&gt;data.num);</div>
+<div class="line">        printf(<span class="stringliteral">&quot;%g\n&quot;</span>, e-&gt;data.num);</div>
 <div class="line">        <span class="keywordflow">break</span>;</div>
 <div class="line">    <span class="keywordflow">case</span> EXPR_ADD:</div>
-<div class="line">        printf(<span class="stringliteral">&quot;%lf\n&quot;</span>, e-&gt;data.add.lhs + e-&gt;data.add.rhs);</div>
+<div class="line">        printf(<span class="stringliteral">&quot;%g\n&quot;</span>, e-&gt;data.add.lhs + e-&gt;data.add.rhs);</div>
 <div class="line">        <span class="keywordflow">break</span>;</div>
 <div class="line">    <span class="keywordflow">case</span> EXPR_NEG:</div>
-<div class="line">        printf(<span class="stringliteral">&quot;%lf\n&quot;</span>, e-&gt;data.neg);</div>
+<div class="line">        printf(<span class="stringliteral">&quot;%g\n&quot;</span>, -e-&gt;data.neg);</div>
 <div class="line">        <span class="keywordflow">break</span>;</div>
 <div class="line">    }</div>
 <div class="line">}</div>
@@ -158,7 +158,7 @@ $(function() {
 <div class="line"><span class="comment">// ...</span></div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// bu sefer ADD tipinde:</span></div>
-<div class="line">e.ty = EXPR_ADD;</div>
+<div class="line">e.<a class="code hl_variable" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a> = EXPR_ADD;</div>
 <div class="line">e.data.add = (<span class="keyword">struct </span>expr_add) { .lhs = 1, .rhs = 3 };</div>
 <div class="line">print_result(&amp;e); <span class="comment">// 4 yazdırır</span></div>
 <div class="ttc" id="astructexpr_html_a5abd458c9cad319da0df6d8e9b31e247"><div class="ttname"><a href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">expr::ty</a></div><div class="ttdeci">enum expr::expr_ty ty</div></div>
@@ -181,26 +181,28 @@ Daha temiz, üçüncü çözüm:</h2>
 <div class="line">            <span class="keyword">struct </span><a class="code hl_struct" href="structexpr.html">expr</a> *lhs, *rhs;</div>
 <div class="line">        } add;</div>
 <div class="line"> </div>
-<div class="line">        <span class="keywordtype">double</span> neg;</div>
+<div class="line">        <span class="keyword">struct </span>{</div>
+<div class="line">            <span class="keyword">struct </span><a class="code hl_struct" href="structexpr.html">expr</a> *value;</div>
+<div class="line">        } neg;</div>
 <div class="line">    };  <span class="comment">// (4)</span></div>
 <div class="line">};</div>
 </div><!-- fragment --><p>Kodda işaretlediğim yerlere dikkat çekmek istiyorum:</p>
 <ol type="1">
 <li>Bu aslında normal enum tanımlamakla aynı şey, sadece struct'ın içine yazdık.</li>
 <li>Union tipine isim vermedik! Burada isimsiz bir tanım oldu. Önceki örnekte expr_data demiştik bu tipe.</li>
-<li>Bezner şekilde, add için tanımladığımız struct'ın da tip adı yok. Her tipe isim verme derdinden bizi kurtarıyor bu tanım.</li>
-<li>En garip kısım burası olabilir: field'a isim vermedik! Bu, C'ye 2011 standardında genel bir özellik.</li>
+<li>Benzer şekilde, add için tanımladığımız struct'ın da tip adı yok. Her tipe isim verme derdinden bizi kurtarıyor bu tanım.</li>
+<li>En garip kısım burası olabilir: field'a isim vermedik! Bu, C'ye 2011 standardıyla (C11) gelen bir özellik.</li>
 </ol>
 <p>İlk enum + union tanımımızda sürekli <code>data</code> field'ını kullanıyorduk. Bu sefer data field'ına isim vermediğimiz için:</p>
 <div class="fragment"><div class="line"><span class="comment">// bu değişken, hem expression&#39;un tipini tutuyor, hem de değerini</span></div>
 <div class="line"><span class="keyword">struct </span><a class="code hl_struct" href="structexpr.html">expr</a> e;</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// direkt e.num kullarak erişebiliyoruz! isim vermediğimiz union field&#39;ı,</span></div>
+<div class="line"><span class="comment">// direkt e.num kullanarak erişebiliyoruz! isim vermediğimiz union field&#39;ı,</span></div>
 <div class="line"><span class="comment">// önceki tanımla aynı çalışıyor, ancak .data yazmamıza gerek yok!</span></div>
 <div class="line">e.<a class="code hl_variable" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a> = EXPR_NUM;</div>
 <div class="line">e.num = 1;</div>
 <div class="line"> </div>
-<div class="line">e.ty = EXPR_ADD;</div>
+<div class="line">e.<a class="code hl_variable" href="structexpr.html#a5abd458c9cad319da0df6d8e9b31e247">ty</a> = EXPR_ADD;</div>
 <div class="line">e.add.lhs = ...;</div>
 <div class="line">e.add.rhs = ...;</div>
 </div><!-- fragment --><h2><a class="anchor" id="autotoc_md3"></a>
@@ -227,7 +229,7 @@ C-minus'a dönersek</h2>
 <div class="line">    .binary_op = {</div>
 <div class="line">        .ty = EXPR_BINARY_OP_ADD,</div>
 <div class="line">        .lhs = &amp;num1,</div>
-<div class="line">        .rhs = &amp;num2;</div>
+<div class="line">        .rhs = &amp;num2,</div>
 <div class="line">    }</div>
 <div class="line">};</div>
 <div class="line"><span class="keyword">struct </span><a class="code hl_struct" href="structstmt.html">stmt</a> print = {</div>

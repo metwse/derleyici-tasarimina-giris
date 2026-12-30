@@ -84,7 +84,7 @@ $(function() {
 <div class="line">+  # pop (2), pop (1), push 1 + 2</div>
 <div class="line">/  # pop (3), pop (6), push 6 / 3</div>
 <div class="line">n  # pop (2), print 2</div>
-</div><!-- fragment --><p>Input tape'i <code>2, 4, +, 1, 2, +, /, p</code> olan bir stack machine'i çalıştırdık. Peki bu neyi ifade ediyordu? <code>(2 + 4) / (1 + 2)</code> ifadesini yakından inceleyelim:</p>
+</div><!-- fragment --><p>Input tape'i <code>2, 4, +, 1, 2, +, /, n</code> olan bir stack machine'i çalıştırdık. Peki bu neyi ifade ediyordu? <code>(2 + 4) / (1 + 2)</code> ifadesini yakından inceleyelim:</p>
 <div class="dotgraph">
 <iframe scrolling="no" frameborder="0" src="dot_basic-expr.svg" width="379" height="251"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <p>Yine post-order traverse edelim, ama stack'e değerleri push edip matematiksel işlemleri uygulamak yerine, bunları ifade eden işlemleri kaydedelim:</p>
