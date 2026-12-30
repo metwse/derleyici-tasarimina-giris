@@ -118,7 +118,7 @@ Fonksiyonlar</h2></td></tr>
 <tr class="separator:a38a36940e77bd5a01164995581c309dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a622d2f02337527a1941edf764f4c6753" id="r_a622d2f02337527a1941edf764f4c6753"><td class="memItemLeft" align="right" valign="top"><a id="a622d2f02337527a1941edf764f4c6753" name="a622d2f02337527a1941edf764f4c6753"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>stack_destroy</b> (struct <a class="el" href="structstack.html">stack</a> *<a class="el" href="structstack.html">stack</a>)</td></tr>
-<tr class="memdesc:a622d2f02337527a1941edf764f4c6753"><td class="mdescLeft">&#160;</td><td class="mdescRight">stack tarafından ayrılmış balleği temizler. <br /></td></tr>
+<tr class="memdesc:a622d2f02337527a1941edf764f4c6753"><td class="mdescLeft">&#160;</td><td class="mdescRight">stack tarafından ayrılmış belleği temizler. <br /></td></tr>
 <tr class="separator:a622d2f02337527a1941edf764f4c6753"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a34d1a32b67de7cda86d796764ce32628" id="r_a34d1a32b67de7cda86d796764ce32628"><td class="memItemLeft" align="right" valign="top"><a id="a34d1a32b67de7cda86d796764ce32628" name="a34d1a32b67de7cda86d796764ce32628"></a>
 void *&#160;</td><td class="memItemRight" valign="bottom"><b>stack_pop</b> (struct <a class="el" href="structstack.html">stack</a> *<a class="el" href="structstack.html">stack</a>)</td></tr>
@@ -190,7 +190,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>map_iter</b> (struct 
 <div class="textblock"><p>C-minus implementasyonundaki veri yapıları. </p>
 <h1><a class="anchor" id="containers_stack_sec"></a>
 Stack</h1>
-<p>Normalde stack'ler <code>random access</code>e izin vermez, stack'teki bir elemana indeksiyle erişilmez. sadece <code>top</code> elemana erişim izni (<code>pop</code>/<code>peek</code>) verilir, hatta toplam eleman sayısını dönen bir fonksiyon bile verilmeyebilir.</p>
+<p>Normalde stack'ler <code>random access</code>e izin vermez, stack'teki bir elemana indeksiyle erişilmez. Sadece <code>top</code> elemana erişim izni (<code>pop</code>/<code>peek</code>) verilir, hatta toplam eleman sayısını dönen bir fonksiyon bile verilmeyebilir.</p>
 <p>Bu stack implementasyonu daha esnek:</p><ul>
 <li>Herhangi bir elemana referans alabilirsiniz.</li>
 <li>Toplam eleman sayısını alabilirsiniz.</li>
@@ -198,7 +198,7 @@ Stack</h1>
 <p>Ancak yine de sadece <code>top</code> elemanı çekip, <code>top</code>tan eleman ekleyip çıkarabilirsiniz.</p>
 <h1><a class="anchor" id="containers_map_sec"></a>
 Map</h1>
-<p><a class="el" href="structmap.html">map</a>, FNV hash fonksiyonunu ve open addressing yönetmini kullanır. <code>Key-value</code> ikilisi şeklinde verileri tutar, farklı uzunlukta <code>key</code>lere izin verirken sabit uzunlukta <code>value</code> tutabilir. </p>
+<p><a class="el" href="structmap.html">map</a>, FNV hash fonksiyonunu ve open addressing yöntemini kullanır. <code>Key-value</code> ikilisi şeklinde verileri tutar, farklı uzunlukta <code>key</code>lere izin verirken sabit uzunlukta <code>value</code> tutabilir. </p>
 
 <p class="definition"><a class="el" href="containers_8h_source.html">containers.h</a> dosyasında tanımlanmıştır.</p>
 </div><h2 class="groupheader">Fonksiyon Dokümantasyonu</h2>
